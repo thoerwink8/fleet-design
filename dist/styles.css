@@ -149,6 +149,8 @@
 .fa-cmd{display:flex;flex-direction:column;width:640px;max-width:100%;padding:var(--fa-space-2);overflow:hidden}
 .fa-cmd__in{display:flex;align-items:center;gap:var(--fa-space-2);flex-shrink:0;height:48px;padding:0 var(--fa-space-4);border-bottom:var(--fa-bw-1) solid var(--fa-border);color:var(--fa-fg-muted)}
 .fa-cmd__in input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:400 14px/20px var(--fa-font-sans);color:var(--fa-fg)}
+/* A field with .fa-input inside the palette takes the palette's frameless look: .fa-input's focus outline and frame rule outrank .fa-cmd__in input, so this names the pair. */
+.fa-cmd__in input.fa-input,.fa-cmd__in input.fa-input:focus-visible{height:100%;padding:0;border:0;border-radius:0;outline:0;background:transparent}
 .fa-cmd__in input::placeholder{color:var(--fa-fg-muted)}
 .fa-cmd__list{flex:1 1 auto;min-height:0;padding:var(--fa-space-1) var(--fa-space-2) var(--fa-space-2);max-height:368px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--fa-border) transparent}
 .fa-cmd__list .fa-glabel{padding:var(--fa-space-2) var(--fa-space-3) var(--fa-space-1)}
@@ -235,7 +237,7 @@
 .fa-select--ghost{height:var(--fa-ctrl-sm);padding:0 var(--fa-space-2);gap:var(--fa-space-2);border-color:transparent;background:transparent;font:400 14px/20px var(--fa-font-sans);color:var(--fa-fg-muted)}
 .fa-select--ghost:hover{border-color:transparent;background-image:linear-gradient(var(--fa-hover),var(--fa-hover));color:var(--fa-fg)}
 .fa-select--ghost .fa-ic{width:12px;height:12px}
-.fa-select[aria-expanded=true]{border-color:var(--fa-accent)}
+.fa-select[aria-expanded=true]:not(.fa-select--ghost){border-color:var(--fa-accent)}
 .fa-pop--two{display:grid;grid-template-columns:160px 1fr;padding:0;overflow:hidden;width:440px;max-width:100%}
 .fa-pop--two>div{padding:var(--fa-space-1)}
 .fa-pop--two>div:first-child{background:var(--fa-panel);border-right:var(--fa-bw-1) solid var(--fa-border)}
@@ -310,7 +312,7 @@
 .fa-trow .acts{display:none;gap:0}
 .fa-trow .acts .fa-icon-btn{width:var(--fa-ctrl-xs);height:var(--fa-ctrl-xs)}
 .fa-trow:hover .acts,.fa-trow:focus-within .acts{display:inline-flex}
-.fa-trow:hover .tm,.fa-trow:focus-within .tm{display:none}
+.fa-trow:has(.acts):is(:hover,:focus-within) .tm{display:none}
 .fa-trow .lead{display:flex;align-items:center;justify-content:center;align-self:start;height:20px}
 .fa-trow .end{display:flex;align-items:center;justify-content:flex-end;align-self:start;height:20px}
 .fa-trow .l2{display:flex;align-items:center;gap:var(--fa-space-2)}

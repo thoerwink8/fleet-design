@@ -6,7 +6,7 @@
 .fa-select--ghost{height:var(--fa-ctrl-sm);padding:0 var(--fa-space-2);gap:var(--fa-space-2);border-color:transparent;background:transparent;font:400 14px/20px var(--fa-font-sans);color:var(--fa-fg-muted)}
 .fa-select--ghost:hover{border-color:transparent;background-image:linear-gradient(var(--fa-hover),var(--fa-hover));color:var(--fa-fg)}
 .fa-select--ghost .fa-ic{width:12px;height:12px}
-.fa-select[aria-expanded=true]{border-color:var(--fa-accent)}
+.fa-select[aria-expanded=true]:not(.fa-select--ghost){border-color:var(--fa-accent)}
 .fa-pop--two{display:grid;grid-template-columns:160px 1fr;padding:0;overflow:hidden;width:440px;max-width:100%}
 .fa-pop--two>div{padding:var(--fa-space-1)}
 .fa-pop--two>div:first-child{background:var(--fa-panel);border-right:var(--fa-bw-1) solid var(--fa-border)}
