@@ -19,3 +19,11 @@
 .fa-select--ghost{overflow:visible;flex:none}
 /* Invalid state: same border as .fa-input[aria-invalid]; the focus ring is unchanged (base.css). */
 .fa-select[aria-invalid=true]{border-color:var(--fa-danger)}
+/* trigger: label not selectable; a bordered or ghost trigger is fg, a disabled one muted with no pointer */
+.fa-select{user-select:none}
+.fa-select:not(.fa-select--ghost){color:var(--fa-fg)}
+.fa-select:is([data-disabled],[aria-disabled=true]){color:var(--fa-fg-muted);cursor:not-allowed;pointer-events:none}
+/* a ghost trigger stays borderless while its list is open */
+.fa-select--ghost[aria-expanded=true]{border-color:transparent}
+/* touch: the trigger gets a 44 hit area that follows its own height (ghost is 28) */
+@media (pointer:coarse){.fa-select{position:relative}.fa-select::after{content:"";position:absolute;inset-inline:0;inset-block:calc((100% - 44px) / 2)}}

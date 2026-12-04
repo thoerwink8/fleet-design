@@ -55,3 +55,6 @@
 .fa-icon-btn[disabled]{color:var(--fa-fg-muted);cursor:not-allowed;background-image:none}
 /* Busy: no spinning icon (no looping motion in this library). The label turns into a present-progressive verb and an ellipsis. */
 .fa-btn[aria-busy=true]{cursor:progress}
+/* a button never shrinks in a flex row; its icons do not take the pointer, so the button gets the click */
+.fa-btn{flex-shrink:0}
+.fa-btn svg{pointer-events:none}

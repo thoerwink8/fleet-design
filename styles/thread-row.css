@@ -42,3 +42,19 @@
 @container batch (max-width: 286px){
   .fa-batch .is-overflow{display:none}
 }
+/* one-line sidebar rows: an 8px status gutter, the dot's width */
+.fa-trow--1{grid-template-columns:8px minmax(0,1fr) auto;column-gap:var(--fa-space-icon-gap)}
+/* the rename field takes the row's title type and fills the title column */
+.fa-trow .rename{width:100%;min-width:0;border:0;padding:0;background:transparent;color:inherit;font:400 14px/20px var(--fa-font-sans);outline:none}
+/* a pending title fades; the row keeps its place */
+.fa-trow .t.is-pending{opacity:.55}
+/* icon buttons at the row's end are 24 */
+.fa-trow .end>.fa-icon-btn{width:var(--fa-ctrl-xs);height:var(--fa-ctrl-xs)}
+/* a nested session row steps in by one status gutter, so its dot lines up under the parent's title; it stacks above the parent's 44 hit areas */
+.fa-trow-nest{position:relative;z-index:1;margin:0;padding:0 0 0 calc(8px + var(--fa-space-icon-gap));list-style:none}
+/* a nested row has no actions to swap in on a fine pointer, so its time stays put */
+@media (pointer:fine){.fa-trow-nest .fa-trow:is(:hover,:focus-within) .tm{display:inline}.fa-trow-nest .fa-trow:is(:hover,:focus-within) .acts{display:none}}
+/* touch: the time and the actions sit side by side, and nothing moves */
+@media (pointer:coarse){.fa-trow .acts{display:inline-flex}.fa-trow:has(.acts):is(:hover,:focus-within) .tm{display:inline}}
+/* a danger batch action keeps its danger colour on the button itself */
+.fa-batch .is-danger .fa-btn:not(:is([disabled],[aria-disabled=true],[data-disabled])){color:var(--fa-danger)}

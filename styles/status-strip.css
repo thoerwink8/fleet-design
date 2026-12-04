@@ -8,3 +8,8 @@
 .fa-strip--success .mk{color:var(--fa-success)}
 .fa-strip__sum{display:flex;align-items:center;gap:var(--fa-space-2);height:var(--fa-ctrl);padding:0 var(--fa-space-3);border:0;border-radius:var(--fa-radius-md);background:var(--fa-panel);box-shadow:inset 0 0 0 var(--fa-bw-1) var(--fa-border);font:400 14px/20px var(--fa-font-sans);cursor:pointer;text-align:left;width:100%}
 .fa-dots{display:inline-flex;gap:var(--fa-space-1)}
+/* alert parts: title in the body colour, description muted; only the icon carries the semantic colour */
+.fa-strip__title{color:var(--fa-fg)}
+.fa-strip__desc{color:var(--fa-fg-muted)}
+/* the collapsed "还有 N 条" row keeps a 44 touch target on coarse pointers */
+@media (pointer:coarse){.fa-strip__sum{min-height:44px;height:auto}}

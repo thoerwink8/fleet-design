@@ -18,3 +18,11 @@
 .fa-drawer--nested{z-index:42}
 /* Header row of a drawer: a 40 band, title on the left, close control on the right; its own inset, so the body keeps the edge. */
 .fa-drawer__head{display:flex;align-items:center;justify-content:space-between;gap:var(--fa-space-2);min-height:var(--fa-ctrl-lg);padding:0 var(--fa-space-2) 0 var(--fa-space-3);border-bottom:var(--fa-bw-1) solid var(--fa-border)}
+/* closed drawer and backdrop: no shadow behind [hidden]; the scrim fades in and out; data-instant skips the transition */
+.fa-drawer[hidden]{box-shadow:none}
+.fa-backdrop{transition:opacity var(--fa-dur-base) var(--fa-ease-out)}
+.fa-backdrop[data-starting-style],.fa-backdrop[data-ending-style]{opacity:0}
+.fa-drawer--fixed[data-starting-style],.fa-drawer--fixed[data-ending-style]{opacity:0;box-shadow:none}
+.fa-drawer--fixed[data-instant],.fa-backdrop[data-instant]{transition:none}
+/* inset variant from 640: a floating panel with all four borders and the lg radius */
+@media (min-width:640px){.fa-drawer--fixed[data-variant=inset]{border-radius:var(--fa-radius-lg);border:var(--fa-bw-1) solid var(--fa-border)}}

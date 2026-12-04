@@ -38,3 +38,10 @@ textarea.fa-input{height:auto;min-height:72px;padding:var(--fa-space-2) var(--fa
   .fa-input--compact:not(textarea){height:var(--fa-ctrl-sm)}
   .fa-input,.fa-input__control{font-size:16px}
 }
+/* textarea: three heights (sm 68, default 72, lg 76), taller on narrow screens; the grouped frame wraps its own textarea */
+textarea.fa-input[data-size=sm]{min-height:68px;padding:var(--fa-space-1) var(--fa-space-2)}
+textarea.fa-input[data-size=lg]{min-height:76px}
+@media (max-width:639.98px){textarea.fa-input{min-height:84px}textarea.fa-input[data-size=sm]{min-height:80px}textarea.fa-input[data-size=lg]{min-height:88px}}
+.fa-input--group:has(textarea){height:auto;padding:0}
+.fa-input--group textarea{padding:var(--fa-space-3);min-height:84px;max-height:calc(var(--fa-space-4) * 16);field-sizing:content;resize:none;overflow-wrap:anywhere}
+@media (max-width:639.98px){.fa-input--group textarea{min-height:96px}}
