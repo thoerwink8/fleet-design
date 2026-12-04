@@ -320,6 +320,9 @@
 .fa-trow .acts .fa-icon-btn{width:var(--fa-ctrl-xs);height:var(--fa-ctrl-xs)}
 .fa-trow:hover .acts,.fa-trow:focus-within .acts{display:inline-flex}
 .fa-trow:has(.acts):is(:hover,:focus-within) .tm{display:none}
+/* Hover swaps the time for the wider actions, which would push a control ahead of them off the pointer. With a count button the whole .pr cluster moves after the actions, at the row edge. Fine pointers only; touch keeps the time and the actions side by side. */
+@media (pointer:fine){.fa-trow .end>.pr:has(.fa-count-btn){order:1}}
+.fa-trow .pr .fa-count-btn{display:inline-flex;align-items:center;gap:var(--fa-space-1);height:var(--fa-ctrl-xs);padding:0;border:0;background:transparent;color:var(--fa-fg-muted);font:400 12px/16px var(--fa-font-sans);font-variant-numeric:tabular-nums;cursor:pointer}
 .fa-trow .lead{display:flex;align-items:center;justify-content:center;align-self:start;height:20px}
 .fa-trow .end{display:flex;align-items:center;justify-content:flex-end;align-self:start;height:20px}
 .fa-trow .l2{display:flex;align-items:center;gap:var(--fa-space-2)}
