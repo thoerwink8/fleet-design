@@ -34,6 +34,9 @@
 .fa-trow--1{padding-block:var(--fa-space-1)}
 .fa-trow .end{gap:var(--fa-space-2);padding-left:var(--fa-space-1)}
 .fa-ghead{padding:0 var(--fa-space-row-x);height:var(--fa-ctrl)}
+/* a collapsible group header: the 32px .fa-ghead as a button; hover and keyboard focus wash it, and its text goes to --fa-fg */
+.fa-ghead--btn{width:100%;border:0;border-radius:var(--fa-radius-md);background-color:transparent;text-align:left;cursor:pointer;--fa-hv:linear-gradient(var(--fa-hover),var(--fa-hover))}
+.fa-ghead--btn:hover,.fa-ghead--btn:focus-visible{background-image:var(--fa-hv);color:var(--fa-fg)}
 .fa-batch{padding:0 var(--fa-space-1) 0 var(--fa-space-row-x);margin-bottom:var(--fa-space-2)}
 .fa-batch{gap:var(--fa-space-2)}
 .fa-batch{container:batch / inline-size}
