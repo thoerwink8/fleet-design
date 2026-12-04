@@ -35,7 +35,8 @@
 .fa-batch{padding:0 var(--fa-space-1) 0 var(--fa-space-row-x);margin-bottom:var(--fa-space-2)}
 .fa-batch{gap:var(--fa-space-2)}
 .fa-batch{container:batch / inline-size}
-@container batch (max-width: 319px){
+/* The "..." menu stays at every width: it holds every batch action, so spreading the bar out only adds shortcuts and never removes a way to reach one. The container query measures the bar's content box: a 286px content width is a 319px sidebar, so a 320px sidebar spreads out. */
+.fa-batch .fa-batch__more{display:inline-flex}
+@container batch (max-width: 286px){
   .fa-batch .is-overflow{display:none}
-  .fa-batch .fa-batch__more{display:inline-flex}
 }
