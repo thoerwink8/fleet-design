@@ -14,3 +14,7 @@
 .fa-count--quiet{background-color:transparent;background-image:var(--fa-wash2);color:var(--fa-fg-muted)}
 .fa-sig{display:inline-flex;gap:var(--fa-space-1);align-items:center}
 .fa-sig i{width:8px;height:8px;border-radius:var(--fa-radius-sm);background:var(--fa-fg-muted)}
+/* numbers in a tag (ticket, PR) stay tabular: .fa-tag's font shorthand resets figures */
+.fa-tag--num{font-variant-numeric:tabular-nums}
+/* a label dot takes its colour from the caller, which sets --fa-label (for example inline) */
+.fa-dot--label{background:var(--fa-label,var(--fa-fg-muted))}

@@ -38,19 +38,31 @@
 .fa-btn:is(:hover,:active):not(:is([disabled],[aria-disabled=true],[data-disabled])){transition:background-color var(--fa-dur-fast) var(--fa-ease-out),border-color var(--fa-dur-fast) var(--fa-ease-out)}
 .fa-btn:hover:not(:is([disabled],[aria-disabled=true],[data-disabled])){background-image:var(--fa-hv)}
 /* A trigger whose popup is open, or a toggle that is on, keeps the hover fill for as long as that state lasts. */
-.fa-btn[aria-expanded=true]:not(:is([disabled],[aria-disabled=true],[data-disabled])),.fa-btn[aria-pressed=true]:not(:is([disabled],[aria-disabled=true],[data-disabled])){background-image:var(--fa-hv)}
+.fa-btn[aria-expanded=true]:not(:is([disabled],[aria-disabled=true],[data-disabled])){background-image:var(--fa-hv)}
 .fa-btn:active:not(:is([disabled],[aria-disabled=true],[data-disabled])){background-image:var(--fa-hv),var(--fa-hv)}
 /* Disabled: no opacity fade (that drops text under 2:1). No fill, 1px border outline, muted text (holds 4.5:1 on every surface), and a reason next to it.
    The same look covers [disabled], aria-disabled and data-disabled (a non-button render target). Filled variants turn into an outline.
    aria-busy is the loading state: it stays focusable and keeps its fill, so it is not painted as disabled. */
 .fa-btn:is([disabled],[aria-disabled=true],[data-disabled]):not([aria-busy=true]){cursor:not-allowed;background-color:transparent;background-image:none;border-color:var(--fa-border);color:var(--fa-fg-muted)}
 .fa-btn:not(.fa-btn--primary):not(.fa-btn--danger):not(.fa-btn--secondary):not(.fa-btn--danger-secondary):is([disabled],[aria-disabled=true],[data-disabled]):not([aria-busy=true]){border-color:transparent}
+/* Multi-line label: the height grows with the text on the 4px grid. One line still lands on the control height. */
+.fa-btn--multiline{height:auto;min-height:var(--fa-ctrl);padding-block:var(--fa-space-1);white-space:normal}
+.fa-btn--sm.fa-btn--multiline{min-height:var(--fa-ctrl-sm)}
+/* Link: a button in the shape of a link. Its underline appears only on hover or press, so it reads as a button, not as the always-underlined .fa-link. */
+.fa-btn--link{text-underline-offset:var(--fa-space-1)}
+.fa-btn--link:not(:is([disabled],[aria-disabled=true],[data-disabled])):is(:hover,:active){background-image:none;text-decoration:underline}
+/* Compact touch target: on a coarse pointer or below 768px it keeps the control height, so it sits in a bar at 32 instead of growing to 44. The 44px hit area still comes from ::after where the pointer is coarse. */
+@media (pointer:coarse){.fa-btn--touch-compact::after{min-width:var(--fa-ctrl);min-height:var(--fa-ctrl)}}
+@media (max-width:767.98px),(pointer:coarse){.fa-btn--touch-compact{width:var(--fa-ctrl);height:var(--fa-ctrl)}}
+/* A toggle that is on keeps the neutral selected fill, not the hover gradient, so idle, hover and pressed read as three states. Declared after the disabled rule above so a pressed disabled toggle keeps its fill and reads as pressed. */
+.fa-btn[aria-pressed=true]:not(:is([disabled],[aria-disabled=true],[data-disabled])){background-color:var(--fa-selected);background-image:none}
+.fa-btn[aria-pressed=true]:is([disabled],[aria-disabled=true],[data-disabled]){background-color:var(--fa-selected);background-image:none;color:var(--fa-fg-muted)}
 /* Coarse pointers get a 44px hit area from a centred ::after. The button's own box stays its step. */
 @media (pointer:coarse){.fa-btn::after{content:"";position:absolute;left:50%;top:50%;width:100%;height:100%;min-width:44px;min-height:44px;transform:translate(-50%,-50%)}}
 .fa-btn--primary{background-color:var(--fa-accent);color:var(--fa-on-accent)}
 /* Secondary: neutral filled pill, no outline. The wash follows whatever surface it sits on. */
 .fa-btn--secondary,.fa-btn--danger-secondary{border-color:transparent;background-color:transparent;background-image:var(--fa-wash2)}
-.fa-btn--secondary:hover:not(:is([disabled],[aria-disabled=true],[data-disabled])),.fa-btn--danger-secondary:hover:not(:is([disabled],[aria-disabled=true],[data-disabled])),.fa-btn--secondary[aria-expanded=true]:not(:is([disabled],[aria-disabled=true],[data-disabled])),.fa-btn--secondary[aria-pressed=true]:not(:is([disabled],[aria-disabled=true],[data-disabled])){background-image:var(--fa-wash2),var(--fa-hv)}
+.fa-btn--secondary:hover:not(:is([disabled],[aria-disabled=true],[data-disabled])),.fa-btn--danger-secondary:hover:not(:is([disabled],[aria-disabled=true],[data-disabled])),.fa-btn--secondary[aria-expanded=true]:not(:is([disabled],[aria-disabled=true],[data-disabled])){background-image:var(--fa-wash2),var(--fa-hv)}
 .fa-btn--secondary:active:not(:is([disabled],[aria-disabled=true],[data-disabled])),.fa-btn--danger-secondary:active:not(:is([disabled],[aria-disabled=true],[data-disabled])){background-image:var(--fa-wash2),var(--fa-hv),var(--fa-hv)}
 .fa-btn--danger{background-color:var(--fa-danger);color:var(--fa-on-danger)}
 /* Quiet destructive actions outside a confirm dialog. danger-secondary: the neutral wash with danger text, for a standalone action such as "delete project" on a settings page.
@@ -76,11 +88,14 @@
 .fa-icon-btn[disabled]{color:var(--fa-fg-muted);cursor:not-allowed;background-image:none}
 /* Busy: no spinning icon (no looping motion in this library). The label turns into a present-progressive verb and an ellipsis. */
 .fa-btn[aria-busy=true]{cursor:progress}
+/* a button never shrinks in a flex row; its icons do not take the pointer, so the button gets the click */
+.fa-btn{flex-shrink:0}
+.fa-btn svg{pointer-events:none}
 .fa-seg{max-width:100%;overflow-x:auto;scrollbar-width:none;display:inline-flex;gap:var(--fa-space-1);padding:var(--fa-space-1);height:var(--fa-ctrl);border-radius:var(--fa-radius-md);background:var(--fa-panel);box-shadow:inset 0 0 0 var(--fa-bw-1) var(--fa-border)}
 .fa-seg button{flex:none;white-space:nowrap;height:var(--fa-ctrl-xs);margin:0;padding:0 var(--fa-space-3);border:0;border-radius:var(--fa-radius-sm);background:transparent;color:var(--fa-fg-muted);font:500 14px/20px var(--fa-font-sans);cursor:pointer}
-.fa-seg button:hover:not([aria-checked=true]):not([disabled]){background-image:var(--fa-hv);color:var(--fa-fg)}
-.fa-seg button[aria-checked=true]{background:var(--fa-bg);color:var(--fa-fg);box-shadow:inset 0 0 0 var(--fa-bw-1) var(--fa-border)}
-.fa-seg button[disabled]{color:var(--fa-fg-muted);cursor:not-allowed;text-decoration:line-through;text-decoration-color:var(--fa-border)}
+.fa-seg button:hover:not([aria-checked=true]):not([aria-pressed=true]):not([data-pressed]):not([data-checked]):not([disabled]):not([data-disabled]){background-image:var(--fa-hv);color:var(--fa-fg)}
+.fa-seg button:is([aria-checked=true],[aria-pressed=true],[data-pressed],[data-checked]){background:var(--fa-bg);color:var(--fa-fg);box-shadow:inset 0 0 0 var(--fa-bw-1) var(--fa-border)}
+.fa-seg button:is([disabled],[data-disabled]){color:var(--fa-fg-muted);cursor:not-allowed;text-decoration:line-through;text-decoration-color:var(--fa-border)}
 .fa-field{display:flex;flex-direction:column;gap:var(--fa-space-1)}
 .fa-field label{font:400 14px/20px var(--fa-font-sans)}
 .fa-input{width:100%;height:var(--fa-ctrl);padding:0 var(--fa-space-3);border:var(--fa-bw-1) solid var(--fa-border);border-radius:var(--fa-radius-md);background:var(--fa-bg);color:var(--fa-fg);font:400 14px/20px var(--fa-font-sans);transition:border-color var(--fa-dur-fast) var(--fa-ease-out)}
@@ -96,14 +111,38 @@
 .fa-field{gap:var(--fa-space-2)}
 /* input with a prefix or suffix (unit, protocol, search icon): the frame is .fa-input, the inner input has no frame of its own */
 .fa-input--group{display:flex;align-items:center;gap:var(--fa-space-2);cursor:text}
+.fa-input--sm:not(textarea){height:var(--fa-ctrl)}
+.fa-input--compact:not(textarea){height:var(--fa-ctrl-sm)}
+.fa-input--group:has(.fa-input--sm){min-height:var(--fa-ctrl)}
+.fa-input--group:has(.fa-input--compact){min-height:var(--fa-ctrl-sm)}
+.fa-input--group[data-variant=popover]{border-radius:var(--fa-radius-lg);padding-inline:var(--fa-space-3)}
+.fa-input--group[data-variant=ghost]{border-color:transparent;background:transparent}
+.fa-input--group[data-variant=ghost]:hover:not(:has(.fa-input__control:disabled)){background:var(--fa-hover)}
+.fa-input--group[data-variant=ghost]:has(.fa-input__control:focus-visible){background:var(--fa-bg)}
+textarea.fa-input{height:auto;min-height:72px;padding:var(--fa-space-2) var(--fa-space-3);field-sizing:content;overflow-wrap:anywhere}
+.fa-input[type=search]::-webkit-search-cancel-button,.fa-input[type=search]::-webkit-search-decoration,.fa-input[type=search]::-webkit-search-results-button,.fa-input[type=search]::-webkit-search-results-decoration{appearance:none}
+.fa-input[type=number]::-webkit-inner-spin-button,.fa-input[type=number]::-webkit-outer-spin-button{appearance:none}
+.fa-input[type=number]{appearance:textfield}
+.fa-input[type=file]::file-selector-button{margin-inline-end:var(--fa-space-3);background:transparent;border:0;font-weight:500;color:var(--fa-fg)}
 .fa-input--group:has(.fa-input__control:focus-visible){outline:var(--fa-bw-focus) solid var(--fa-focus-ring);outline-offset:0;border-color:var(--fa-accent)}
 .fa-input--group:has(.fa-input__control:disabled){background:var(--fa-panel);color:var(--fa-fg-muted);border-color:var(--fa-border);cursor:not-allowed}
 .fa-input--group:has(.fa-input__control[aria-invalid=true]){border-color:var(--fa-danger)}
 .fa-input__control{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:inherit;font:inherit}
 .fa-input__control::placeholder{color:var(--fa-fg-muted)}
 .fa-input__affix{flex:none;display:inline-flex;align-items:center;color:var(--fa-fg-muted);white-space:nowrap}
-/* Below the viewport width the command palette already treats as narrow (480): 16px so iOS Safari does not zoom a focused field. 14px above it. Not a type step. */
-@media (max-width:480px){.fa-input,.fa-input__control{font-size:16px}}
+/* Below 768 (the tablet line) inputs take 16px so iOS Safari does not zoom a focused field, and a 36px touch height on the 4px grid. 14px above it. Not a type step. Textarea and the grouped frame keep their own heights. */
+@media (max-width:767.98px){
+  .fa-input:not(textarea):not(.fa-input--group):not(.fa-input--compact){height:36px}
+  .fa-input--compact:not(textarea){height:var(--fa-ctrl-sm)}
+  .fa-input,.fa-input__control{font-size:16px}
+}
+/* textarea: three heights (sm 68, default 72, lg 76), taller on narrow screens; the grouped frame wraps its own textarea */
+textarea.fa-input[data-size=sm]{min-height:68px;padding:var(--fa-space-1) var(--fa-space-2)}
+textarea.fa-input[data-size=lg]{min-height:76px}
+@media (max-width:639.98px){textarea.fa-input{min-height:84px}textarea.fa-input[data-size=sm]{min-height:80px}textarea.fa-input[data-size=lg]{min-height:88px}}
+.fa-input--group:has(textarea){height:auto;padding:0}
+.fa-input--group textarea{padding:var(--fa-space-3);min-height:84px;max-height:calc(var(--fa-space-4) * 16);field-sizing:content;resize:none;overflow-wrap:anywhere}
+@media (max-width:639.98px){.fa-input--group textarea{min-height:96px}}
 .fa-composer{border:var(--fa-bw-1) solid var(--fa-border);border-radius:var(--fa-radius-lg);background:var(--fa-bg);transition:border-color var(--fa-dur-fast) var(--fa-ease-out)}
 .fa-composer:focus-within{border-color:var(--fa-accent);outline:var(--fa-bw-focus) solid var(--fa-focus-ring);outline-offset:0}
 .fa-composer__chips{display:flex;flex-wrap:wrap;gap:var(--fa-space-2);padding:var(--fa-space-3) var(--fa-space-3) 0}
@@ -149,6 +188,8 @@
 .fa-cmd{display:flex;flex-direction:column;width:640px;max-width:100%;padding:var(--fa-space-2);overflow:hidden}
 .fa-cmd__in{display:flex;align-items:center;gap:var(--fa-space-2);flex-shrink:0;height:48px;padding:0 var(--fa-space-4);border-bottom:var(--fa-bw-1) solid var(--fa-border);color:var(--fa-fg-muted)}
 .fa-cmd__in input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:400 14px/20px var(--fa-font-sans);color:var(--fa-fg)}
+/* A field with .fa-input inside the palette takes the palette's frameless look: .fa-input's focus outline and frame rule outrank .fa-cmd__in input, so this names the pair. */
+.fa-cmd__in input.fa-input,.fa-cmd__in input.fa-input:focus-visible{height:100%;padding:0;border:0;border-radius:0;outline:0;background:transparent}
 .fa-cmd__in input::placeholder{color:var(--fa-fg-muted)}
 .fa-cmd__list{flex:1 1 auto;min-height:0;padding:var(--fa-space-1) var(--fa-space-2) var(--fa-space-2);max-height:368px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--fa-border) transparent}
 .fa-cmd__list .fa-glabel{padding:var(--fa-space-2) var(--fa-space-3) var(--fa-space-1)}
@@ -194,6 +235,21 @@
 /* Modal layer: centred, 15% from the top of the viewport, and no taller than what remains under that offset plus a 32px bottom gap. A product does not position it. An empty result says so in one muted line. */
 .fa-cmd--modal{position:fixed;top:15%;left:50%;z-index:41;transform:translateX(-50%);max-width:calc(100% - 2 * var(--fa-space-4));max-height:calc(100vh - 15vh - var(--fa-space-8))}
 .fa-cmd__empty{display:flex;align-items:center;min-height:var(--fa-ctrl);padding:0 var(--fa-space-row-x);font:400 14px/20px var(--fa-font-sans);color:var(--fa-fg-muted)}
+/* a button row takes the page's button reset, so it reads as a row */
+button.fa-cmd__row{border-inline:0;font:inherit;text-align:start;color:inherit}
+/* one moving highlight: arrows and pointer both set it; only the highlighted row paints a wash, and a checked row keeps the selected fill until it is highlighted */
+.fa-cmd__row:hover:not([data-highlighted]):not([data-palette-active]){background-image:none}
+.fa-cmd__row[data-highlighted]:not([aria-disabled=true]),.fa-cmd__row[data-palette-active]:not([aria-disabled=true]){background-image:linear-gradient(var(--fa-hover),var(--fa-hover))}
+.fa-cmd__row[aria-checked=true]:not([aria-disabled=true]):not([data-highlighted]):not([data-palette-active]){background-color:var(--fa-selected);background-image:none}
+/* a disabled row that still gets a highlight attribute paints nothing */
+.fa-cmd__row[aria-disabled=true][data-highlighted],.fa-cmd__row[aria-disabled=true][data-palette-active]{background-color:transparent;background-image:none}
+/* the title line centres everything that is not text (pin button, checkbox, swatches) */
+.fa-cmd__row .l1>:not(.x,.st,.tm,kbd,.fa-ic){align-self:center}
+/* a 32 project thumbnail in the lead column; the 16 lead would clip it */
+.fa-cmd__thumb{width:32px;height:32px}
+.fa-cmd__row.has-lead:has(.fa-cmd__thumb){grid-template-columns:auto minmax(0,1fr)}
+.fa-cmd__row.has-lead:has(.fa-cmd__thumb)>.lead{height:auto;min-height:20px;align-self:center}
+@media (pointer:coarse){.fa-cmd__row::after{content:"";position:absolute;inset-inline:0;top:50%;height:44px;transform:translateY(-50%)}}
 .fa-pop{background:var(--fa-overlay);border:var(--fa-bw-1) solid var(--fa-border);border-radius:var(--fa-radius-lg);box-shadow:var(--fa-shadow-overlay);padding:var(--fa-space-1);color:var(--fa-fg)}
 .fa-pop--pad{padding:var(--fa-space-3)}
 .fa-item{display:flex;align-items:center;gap:var(--fa-space-2);width:100%;min-height:var(--fa-ctrl);padding:0 var(--fa-space-2);border:0;border-radius:var(--fa-radius-sm);background:transparent;color:var(--fa-fg);font:400 14px/20px var(--fa-font-sans);text-align:left;cursor:pointer}
@@ -225,6 +281,22 @@
 .fa-sep{margin:var(--fa-space-2) calc(-1 * var(--fa-space-2))}
 /* the popup itself takes focus when it opens; the ring belongs on the item inside, never around the whole layer */
 .fa-pop:focus-visible{outline:none;outline-offset:0}
+/* Flush popup: the surface and border stay, the padding goes (a colour well, an edge-to-edge list). */
+.fa-pop--flush{padding:0}
+/* Menu and popup items. Touch: the row keeps 32, ::after makes a 44 hit area. The label is not selectable, focus shows as the row fill (no outline), disabled rows take no pointer. */
+@media (pointer:coarse){.fa-item{position:relative}.fa-item::after{content:"";position:absolute;inset-inline:0;inset-block:calc((var(--fa-ctrl) - 44px) / 2)}}
+.fa-item{user-select:none}
+.fa-item:focus-visible{outline:none}
+.fa-item:is([disabled],[data-disabled],[aria-disabled=true]){pointer-events:none}
+/* touch density: 40 rows */
+.fa-item--touch{--fa-ctrl:var(--fa-ctrl-lg)}
+/* leading icon: 16, muted; a danger item colours its icon danger */
+.fa-item>.fa-ic:first-child:not(.end,.tick){flex:none;pointer-events:none;color:var(--fa-fg-muted)}
+.fa-item--danger>.fa-ic:first-child:not(.end,.tick){color:var(--fa-danger)}
+.fa-item .end{margin-inline-start:auto}
+/* a checked radio item shows the selected fill even without a tick */
+.fa-item[role=menuitemradio]:is([data-checked],[aria-checked=true]){background-color:var(--fa-selected)}
+.fa-item[role=option]:not([aria-selected=true]) .tick{visibility:hidden}
 .fa-select{display:inline-flex;align-items:center;gap:var(--fa-space-2);height:var(--fa-ctrl);padding:0 var(--fa-space-3);border:var(--fa-bw-1) solid var(--fa-border);border-radius:var(--fa-radius-md);background:var(--fa-bg);font:400 14px/20px var(--fa-font-sans);cursor:pointer}
 /* Bordered 28 for a toolbar. The borderless 28 is .fa-select--ghost. */
 .fa-select--sm{height:var(--fa-ctrl-sm);padding:0 var(--fa-space-2);gap:var(--fa-space-2)}
@@ -233,7 +305,7 @@
 .fa-select--ghost{height:var(--fa-ctrl-sm);padding:0 var(--fa-space-2);gap:var(--fa-space-2);border-color:transparent;background:transparent;font:400 14px/20px var(--fa-font-sans);color:var(--fa-fg-muted)}
 .fa-select--ghost:hover{border-color:transparent;background-image:linear-gradient(var(--fa-hover),var(--fa-hover));color:var(--fa-fg)}
 .fa-select--ghost .fa-ic{width:12px;height:12px}
-.fa-select[aria-expanded=true]{border-color:var(--fa-accent)}
+.fa-select[aria-expanded=true]:not(.fa-select--ghost){border-color:var(--fa-accent)}
 .fa-pop--two{display:grid;grid-template-columns:160px 1fr;padding:0;overflow:hidden;width:440px;max-width:100%}
 .fa-pop--two>div{padding:var(--fa-space-1)}
 .fa-pop--two>div:first-child{background:var(--fa-panel);border-right:var(--fa-bw-1) solid var(--fa-border)}
@@ -246,6 +318,14 @@
 .fa-select--ghost{overflow:visible;flex:none}
 /* Invalid state: same border as .fa-input[aria-invalid]; the focus ring is unchanged (base.css). */
 .fa-select[aria-invalid=true]{border-color:var(--fa-danger)}
+/* trigger: label not selectable; a bordered or ghost trigger is fg, a disabled one muted with no pointer */
+.fa-select{user-select:none}
+.fa-select:not(.fa-select--ghost){color:var(--fa-fg)}
+.fa-select:is([data-disabled],[aria-disabled=true]){color:var(--fa-fg-muted);cursor:not-allowed;pointer-events:none}
+/* a ghost trigger stays borderless while its list is open */
+.fa-select--ghost[aria-expanded=true]{border-color:transparent}
+/* touch: the trigger gets a 44 hit area that follows its own height (ghost is 28) */
+@media (pointer:coarse){.fa-select{position:relative}.fa-select::after{content:"";position:absolute;inset-inline:0;inset-block:calc((100% - 44px) / 2)}}
 .fa-tip{display:inline-flex;gap:var(--fa-space-2);align-items:center;padding:var(--fa-space-1) var(--fa-space-2);border-radius:var(--fa-radius-sm);background:var(--fa-overlay);border:var(--fa-bw-1) solid var(--fa-border);box-shadow:var(--fa-shadow-overlay);font:400 12px/16px var(--fa-font-sans);color:var(--fa-fg)}
 /* Session status: dot + 12px word, no fill, no outline. The dot carries the colour; the word is always fg-muted. */
 .fa-status{display:inline-flex;align-items:center;gap:var(--fa-space-1);height:var(--fa-ctrl-2xs);font:400 12px/16px var(--fa-font-sans);color:var(--fa-fg-muted);white-space:nowrap;flex:none}
@@ -263,6 +343,10 @@
 .fa-count--quiet{background-color:transparent;background-image:var(--fa-wash2);color:var(--fa-fg-muted)}
 .fa-sig{display:inline-flex;gap:var(--fa-space-1);align-items:center}
 .fa-sig i{width:8px;height:8px;border-radius:var(--fa-radius-sm);background:var(--fa-fg-muted)}
+/* numbers in a tag (ticket, PR) stay tabular: .fa-tag's font shorthand resets figures */
+.fa-tag--num{font-variant-numeric:tabular-nums}
+/* a label dot takes its colour from the caller, which sets --fa-label (for example inline) */
+.fa-dot--label{background:var(--fa-label,var(--fa-fg-muted))}
 .fa-toast{display:flex;align-items:center;gap:var(--fa-space-3);width:360px;max-width:100%;min-height:var(--fa-ctrl-lg);padding:var(--fa-space-2) var(--fa-space-3);border-radius:var(--fa-radius-lg);background:var(--fa-overlay);border:var(--fa-bw-1) solid var(--fa-border);box-shadow:var(--fa-shadow-overlay);font:400 14px/20px var(--fa-font-sans)}
 .fa-toast .grow{flex:1;min-width:0}
 .fa-toast .fa-btn{flex:none}
@@ -285,6 +369,11 @@
 .fa-strip--success .mk{color:var(--fa-success)}
 .fa-strip__sum{display:flex;align-items:center;gap:var(--fa-space-2);height:var(--fa-ctrl);padding:0 var(--fa-space-3);border:0;border-radius:var(--fa-radius-md);background:var(--fa-panel);box-shadow:inset 0 0 0 var(--fa-bw-1) var(--fa-border);font:400 14px/20px var(--fa-font-sans);cursor:pointer;text-align:left;width:100%}
 .fa-dots{display:inline-flex;gap:var(--fa-space-1)}
+/* alert parts: title in the body colour, description muted; only the icon carries the semantic colour */
+.fa-strip__title{color:var(--fa-fg)}
+.fa-strip__desc{color:var(--fa-fg-muted)}
+/* the collapsed "还有 N 条" row keeps a 44 touch target on coarse pointers */
+@media (pointer:coarse){.fa-strip__sum{min-height:44px;height:auto}}
 .fa-queue{display:flex;align-items:center;gap:var(--fa-space-2);height:var(--fa-ctrl);padding:0 var(--fa-space-2) 0 var(--fa-space-3);border-radius:var(--fa-radius-md);background:var(--fa-panel);box-shadow:inset 0 0 0 var(--fa-bw-1) var(--fa-border);font:400 14px/20px var(--fa-font-sans)}
 .fa-queue .no{font:400 12px/16px var(--fa-font-sans);font-variant-numeric:tabular-nums;color:var(--fa-fg-muted)}
 .fa-turn{display:flex;align-items:center;gap:var(--fa-space-2);min-height:var(--fa-ctrl-sm);font:400 14px/20px var(--fa-font-sans)}
@@ -308,12 +397,14 @@
 .fa-trow .acts{display:none;gap:0}
 .fa-trow .acts .fa-icon-btn{width:var(--fa-ctrl-xs);height:var(--fa-ctrl-xs)}
 .fa-trow:hover .acts,.fa-trow:focus-within .acts{display:inline-flex}
-.fa-trow:hover .tm,.fa-trow:focus-within .tm{display:none}
+.fa-trow:has(.acts):is(:hover,:focus-within) .tm{display:none}
+/* Hover swaps the time for the wider actions, which would push a control ahead of them off the pointer. With a count button the whole .pr cluster moves after the actions, at the row edge. Fine pointers only; touch keeps the time and the actions side by side. */
+@media (pointer:fine){.fa-trow .end>.pr:has(.fa-count-btn){order:1}}
+.fa-trow .pr .fa-count-btn{display:inline-flex;align-items:center;gap:var(--fa-space-1);height:var(--fa-ctrl-xs);padding:0;border:0;background:transparent;color:var(--fa-fg-muted);font:400 12px/16px var(--fa-font-sans);font-variant-numeric:tabular-nums;cursor:pointer}
 .fa-trow .lead{display:flex;align-items:center;justify-content:center;align-self:start;height:20px}
 .fa-trow .end{display:flex;align-items:center;justify-content:flex-end;align-self:start;height:20px}
 .fa-trow .l2{display:flex;align-items:center;gap:var(--fa-space-2)}
-/* ThreadRow densities. row-1 (32, default, long lists like 最近 / 工作区): agent + title + time.
-   row-2 (52, only the 等你处理 group): agent + title + time, second line is the reason. */
+/* ThreadRow density: one-line rows only, 32 (row-1). Two-line rows are for changes, expanded tasks and menu items, not sidebar threads. */
 .fa-trow--1{min-height:var(--fa-row-1);padding-block:var(--fa-space-1)}
 .fa-trow--1 .lead,.fa-trow--1 .end{align-self:center}
 .fa-glist{display:flex;flex-direction:column}
@@ -328,18 +419,38 @@
 .fa-batch .is-danger{color:var(--fa-danger)}
 .fa-batch .fa-btn--sm{padding:0 var(--fa-space-1)}
 .fa-trow.is-picked{background-color:var(--fa-selected)}
-/* ThreadRow: 52 two-line (等你处理), 32 one-line; panel keeps 8 around its rows */
+/* ThreadRow: one-line rows (32); the panel keeps 8 around its rows */
 .fa-trow{column-gap:var(--fa-space-icon-gap);padding:calc(var(--fa-space-row-y) - var(--fa-space-row-seam)) var(--fa-space-row-x)}
 .fa-trow--1{padding-block:var(--fa-space-1)}
 .fa-trow .end{gap:var(--fa-space-2);padding-left:var(--fa-space-1)}
 .fa-ghead{padding:0 var(--fa-space-row-x);height:var(--fa-ctrl)}
+/* a collapsible group header: the 32px .fa-ghead as a button; hover and keyboard focus wash it, and its text goes to --fa-fg */
+.fa-ghead--btn{width:100%;border:0;border-radius:var(--fa-radius-md);background-color:transparent;text-align:left;cursor:pointer;--fa-hv:linear-gradient(var(--fa-hover),var(--fa-hover))}
+.fa-ghead--btn:hover,.fa-ghead--btn:focus-visible{background-image:var(--fa-hv);color:var(--fa-fg)}
 .fa-batch{padding:0 var(--fa-space-1) 0 var(--fa-space-row-x);margin-bottom:var(--fa-space-2)}
 .fa-batch{gap:var(--fa-space-2)}
 .fa-batch{container:batch / inline-size}
-@container batch (max-width: 319px){
+/* The "..." menu stays at every width: it holds every batch action, so spreading the bar out only adds shortcuts and never removes a way to reach one. The container query measures the bar's content box: a 286px content width is a 319px sidebar, so a 320px sidebar spreads out. */
+.fa-batch .fa-batch__more{display:inline-flex}
+@container batch (max-width: 286px){
   .fa-batch .is-overflow{display:none}
-  .fa-batch .fa-batch__more{display:inline-flex}
 }
+/* one-line sidebar rows: an 8px status gutter, the dot's width */
+.fa-trow--1{grid-template-columns:8px minmax(0,1fr) auto;column-gap:var(--fa-space-icon-gap)}
+/* the rename field takes the row's title type and fills the title column */
+.fa-trow .rename{width:100%;min-width:0;border:0;padding:0;background:transparent;color:inherit;font:400 14px/20px var(--fa-font-sans);outline:none}
+/* a pending title fades; the row keeps its place */
+.fa-trow .t.is-pending{opacity:.55}
+/* icon buttons at the row's end are 24 */
+.fa-trow .end>.fa-icon-btn{width:var(--fa-ctrl-xs);height:var(--fa-ctrl-xs)}
+/* a nested session row steps in by one status gutter, so its dot lines up under the parent's title; it stacks above the parent's 44 hit areas */
+.fa-trow-nest{position:relative;z-index:1;margin:0;padding:0 0 0 calc(8px + var(--fa-space-icon-gap));list-style:none}
+/* a nested row has no actions to swap in on a fine pointer, so its time stays put */
+@media (pointer:fine){.fa-trow-nest .fa-trow:is(:hover,:focus-within) .tm{display:inline}.fa-trow-nest .fa-trow:is(:hover,:focus-within) .acts{display:none}}
+/* touch: the time and the actions sit side by side, and nothing moves */
+@media (pointer:coarse){.fa-trow .acts{display:inline-flex}.fa-trow:has(.acts):is(:hover,:focus-within) .tm{display:inline}}
+/* a danger batch action keeps its danger colour on the button itself */
+.fa-batch .is-danger .fa-btn:not(:is([disabled],[aria-disabled=true],[data-disabled])){color:var(--fa-danger)}
 .fa-meter{display:flex;height:8px;border-radius:var(--fa-radius-full);overflow:hidden;background:var(--fa-panel);box-shadow:inset 0 0 0 var(--fa-bw-1) var(--fa-border)}
 .fa-meter i{display:block;height:100%}
 .fa-meter--thin{height:4px;width:64px}
@@ -424,6 +535,12 @@
 .fa-dialog--modal{position:fixed;top:50%;left:50%;z-index:41;transform:translate(-50%,-50%);max-width:calc(100% - 2 * var(--fa-space-4));max-height:calc(100% - 2 * var(--fa-space-4));overflow:auto}
 .fa-dialog:focus-visible{outline:none;outline-offset:0}
 .fa-dialog{--fa-ring:var(--fa-overlay)}
+/* Sectioned dialog: head, body and foot each own their inset, so a scroll area reaches the surface edges and the foot can sit flush on the bottom. */
+.fa-dialog--sectioned{padding:0;gap:0}
+.fa-dialog--sectioned>.fa-dialog__head{display:flex;flex-direction:column;gap:var(--fa-space-2);padding:var(--fa-space-5) var(--fa-space-5) var(--fa-space-4)}
+.fa-dialog--sectioned>.fa-dialog__body{padding:0 var(--fa-space-5)}
+.fa-dialog--sectioned>.fa-dialog__foot{padding:var(--fa-space-4) var(--fa-space-5) var(--fa-space-5)}
+@media (max-width:639.98px){.fa-dialog--sectioned{border-radius:0}}
 .fa-phone{position:relative;width:320px;height:480px;overflow:hidden;border:var(--fa-bw-1) solid var(--fa-border);border-radius:var(--fa-radius-lg);background:var(--fa-bg)}
 .fa-scrim{position:absolute;inset:0;background:var(--fa-scrim);opacity:0;pointer-events:none;transition:opacity var(--fa-dur-base) var(--fa-ease-out)}
 /* Closed drawer: hidden and shadowless, so no shadow bleeds in from the left edge. visibility waits for the slide to finish. */
@@ -435,6 +552,23 @@
 .fa-drawer--fixed[data-open]{visibility:visible}
 .fa-drawer--fixed[data-open]:not([data-starting-style]){transform:none;box-shadow:var(--fa-shadow-overlay);transition:transform var(--fa-dur-base) var(--fa-ease-out)}
 .fa-drawer:focus-visible{outline:none;outline-offset:0}
+/* Four sides for the fixed drawer: left is the default above; right, top and bottom start off-screen on their own edge and slide in. */
+.fa-drawer--fixed[data-side=right]{left:auto;right:0;width:272px;border-right:0;border-left:var(--fa-bw-1) solid var(--fa-border);transform:translateX(100%)}
+.fa-drawer--fixed[data-side=top],.fa-drawer--fixed[data-side=bottom]{left:0;right:0;top:auto;bottom:auto;width:auto;max-width:none;max-height:calc(100% - var(--fa-space-12));border-right:0}
+.fa-drawer--fixed[data-side=top]{top:0;border-bottom:var(--fa-bw-1) solid var(--fa-border);transform:translateY(-100%)}
+.fa-drawer--fixed[data-side=bottom]{bottom:0;border-top:var(--fa-bw-1) solid var(--fa-border);transform:translateY(100%)}
+/* A drawer opened from another drawer or dialog sits one layer above it. */
+.fa-drawer--nested{z-index:42}
+/* Header row of a drawer: a 40 band, title on the left, close control on the right; its own inset, so the body keeps the edge. */
+.fa-drawer__head{display:flex;align-items:center;justify-content:space-between;gap:var(--fa-space-2);min-height:var(--fa-ctrl-lg);padding:0 var(--fa-space-2) 0 var(--fa-space-3);border-bottom:var(--fa-bw-1) solid var(--fa-border)}
+/* closed drawer and backdrop: no shadow behind [hidden]; the scrim fades in and out; data-instant skips the transition */
+.fa-drawer[hidden]{box-shadow:none}
+.fa-backdrop{transition:opacity var(--fa-dur-base) var(--fa-ease-out)}
+.fa-backdrop[data-starting-style],.fa-backdrop[data-ending-style]{opacity:0}
+.fa-drawer--fixed[data-starting-style],.fa-drawer--fixed[data-ending-style]{opacity:0;box-shadow:none}
+.fa-drawer--fixed[data-instant],.fa-backdrop[data-instant]{transition:none}
+/* inset variant from 640: a floating panel with all four borders and the lg radius */
+@media (min-width:640px){.fa-drawer--fixed[data-variant=inset]{border-radius:var(--fa-radius-lg);border:var(--fa-bw-1) solid var(--fa-border)}}
 .fa-dp{width:320px;max-width:100%;background:var(--fa-panel);border:var(--fa-bw-1) solid var(--fa-border);border-radius:var(--fa-radius-lg)}
 .fa-dp details,.fa-dp .fa-dp__sec{border-bottom:var(--fa-bw-1) solid var(--fa-border)}
 /* as a sidebar (session page right column): no outer card, sections split by hairlines only */
@@ -626,3 +760,78 @@
 /* checkbox with its text: the whole line is the click target, 32 high */
 .fa-check-label{display:inline-flex;align-items:center;gap:var(--fa-space-2);min-height:var(--fa-row-1);font:400 14px/20px var(--fa-font-sans);cursor:pointer}
 .fa-check-label:has([data-disabled]){color:var(--fa-fg-muted);cursor:not-allowed}
+/* under 640 the box is 18 for touch; the tick is 14 inside it */
+@media (max-width:639.98px){.fa-checkbox{width:18px;height:18px}.fa-checkbox .fa-ic{width:14px;height:14px}}
+.fa-checkbox[aria-invalid=true]{border-color:var(--fa-danger)}
+/* Toggle: a pressable item outside a segmented control. 32 by default, 28 with --sm; --xs (24) only inside a bar or row at least 32 high. Pressed is the panel fill with a fg-muted outline, so it stays apart from the hover wash. */
+.fa-toggle{display:inline-flex;align-items:center;justify-content:center;gap:var(--fa-space-1);flex:none;height:var(--fa-ctrl);padding:0 var(--fa-space-3);border:var(--fa-bw-1) solid transparent;border-radius:var(--fa-radius-md);background:transparent;color:var(--fa-fg-muted);font:500 14px/20px var(--fa-font-sans);white-space:nowrap;cursor:pointer;--fa-hv:linear-gradient(var(--fa-hover),var(--fa-hover))}
+.fa-toggle:hover:not(:is([disabled],[aria-disabled=true],[data-disabled],[aria-pressed=true],[data-pressed])){background-image:var(--fa-hv);color:var(--fa-fg)}
+.fa-toggle:is([aria-pressed=true],[data-pressed]){background-color:var(--fa-panel);border-color:var(--fa-fg-muted);color:var(--fa-fg)}
+.fa-toggle--outline{border-color:var(--fa-border);background-color:var(--fa-bg)}
+.fa-toggle--outline:is([aria-pressed=true],[data-pressed]){background-color:var(--fa-panel);border-color:var(--fa-fg-muted)}
+.fa-toggle--ghost{color:var(--fa-fg)}
+.fa-toggle:is([disabled],[aria-disabled=true],[data-disabled]){background-color:transparent;background-image:none;border-color:transparent;color:var(--fa-fg-muted);cursor:not-allowed;text-decoration:line-through;text-decoration-color:var(--fa-border)}
+.fa-toggle--outline:is([disabled],[aria-disabled=true],[data-disabled]){border-color:var(--fa-border)}
+.fa-toggle--sm{height:var(--fa-ctrl-sm)}
+.fa-toggle--xs{height:var(--fa-ctrl-xs);padding:0 var(--fa-space-2);gap:var(--fa-space-1);border-radius:var(--fa-radius-sm);font:500 12px/16px var(--fa-font-sans)}
+/* Below 640 a touch target is taller: default 36, sm 32, xs 28. */
+@media (max-width:639.98px){
+  .fa-toggle{height:calc(var(--fa-ctrl) + var(--fa-space-1))}
+  .fa-toggle--sm{height:var(--fa-ctrl)}
+  .fa-toggle--xs{height:var(--fa-ctrl-sm)}
+}
+
+/* Radio: a 16 round control in a radio group, 18 below 640 for touch. Checked is the neutral fg fill with a bg dot, the same as a checked checkbox. */
+.fa-radio{position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;width:16px;height:16px;padding:0;border:var(--fa-bw-1) solid var(--fa-fg-muted);border-radius:var(--fa-radius-full);background:var(--fa-bg);cursor:pointer}
+.fa-radio:hover:not(:is([disabled],[data-disabled],[aria-disabled=true],[data-checked],[aria-checked=true])){background-image:linear-gradient(var(--fa-hover),var(--fa-hover))}
+.fa-radio:is([data-checked],[aria-checked=true]){border-color:var(--fa-fg);background:var(--fa-fg)}
+.fa-radio:is([data-checked],[aria-checked=true])::after{content:"";width:6px;height:6px;border-radius:var(--fa-radius-full);background:var(--fa-bg)}
+.fa-radio:is([disabled],[data-disabled],[aria-disabled=true]){border-color:var(--fa-border);background:var(--fa-panel);cursor:not-allowed}
+.fa-radio:is([disabled],[data-disabled],[aria-disabled=true]):is([data-checked],[aria-checked=true]){border-color:var(--fa-fg-muted);background:var(--fa-fg-muted)}
+.fa-radio[aria-invalid=true]{border-color:var(--fa-danger)}
+@media (max-width:639.98px){
+  .fa-radio{width:18px;height:18px}
+  .fa-radio:is([data-checked],[aria-checked=true])::after{width:8px;height:8px}
+}
+/* Number field: a framed input with a stepper on each side. The steppers sit inside the frame, so the frame sets the height: 32, or 28 with --sm. */
+.fa-number{display:inline-flex;align-items:stretch;max-width:100%;height:var(--fa-ctrl);border:var(--fa-bw-1) solid var(--fa-border);border-radius:var(--fa-radius-md);background:var(--fa-bg);color:var(--fa-fg);overflow:hidden;cursor:text}
+.fa-number--sm{height:var(--fa-ctrl-sm)}
+.fa-number:focus-within{border-color:var(--fa-accent);outline:var(--fa-bw-focus) solid var(--fa-focus-ring);outline-offset:0}
+.fa-number:has(.fa-number__input:disabled){background:var(--fa-panel);color:var(--fa-fg-muted);border-color:var(--fa-border);cursor:not-allowed}
+.fa-number:has(.fa-number__input[aria-invalid=true]){border-color:var(--fa-danger)}
+.fa-number__input{flex:1;min-width:3ch;height:var(--fa-ctrl-sm);align-self:center;border:0;outline:0;background:transparent;color:inherit;font:400 14px/20px var(--fa-font-sans);font-variant-numeric:tabular-nums;text-align:center;appearance:textfield}
+.fa-number__input::-webkit-inner-spin-button,.fa-number__input::-webkit-outer-spin-button{appearance:none}
+.fa-number__input::placeholder{color:var(--fa-fg-muted)}
+.fa-number__step{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;height:var(--fa-ctrl-sm);align-self:center;padding:0 var(--fa-space-3);border:0;border-radius:var(--fa-radius-sm);background:transparent;color:var(--fa-fg-muted);cursor:pointer}
+.fa-number__step svg{width:16px;height:16px}
+.fa-number__step:hover:not(:is([disabled],[data-disabled])){color:var(--fa-fg);background-image:linear-gradient(var(--fa-hover),var(--fa-hover))}
+.fa-number__step:is([disabled],[data-disabled]){color:var(--fa-fg-muted);cursor:not-allowed}
+.fa-number--sm .fa-number__step,.fa-number--sm .fa-number__input{height:var(--fa-ctrl-xs)}
+/* On touch the field keeps its size; only the steppers' hit area grows to 44. */
+@media (pointer:coarse){
+  .fa-number__step::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+}
+/* Touch hit area on a coarse pointer. The visual control keeps its size; ::after grows the box to 44 from its centre.
+   In a .fa-touch-row, the overlap between neighbours is capped at half the row gap, so two hit areas meet at the midpoint and neither steals the other's click. */
+@media (pointer:coarse){
+  .fa-touch{position:relative;--fa-touch-border:var(--fa-bw-1)}
+  .fa-touch::after{content:"";position:absolute;top:50%;left:50%;width:100%;height:100%;min-width:44px;min-height:44px;transform:translate(-50%,-50%)}
+  .fa-touch--y::after{min-width:0}
+  .fa-btn,.fa-toggle,.fa-touch--bordered{--fa-touch-border:var(--fa-bw-1)}
+  .fa-touch-row--gap-1{--fa-touch-gap:4px;column-gap:4px}
+  .fa-touch-row--gap-2{--fa-touch-gap:8px;column-gap:8px}
+  .fa-touch-row--gap-3{--fa-touch-gap:12px;column-gap:12px}
+  .fa-touch-row--gap-4{--fa-touch-gap:16px;column-gap:16px}
+  .fa-touch-row--gap-5{--fa-touch-gap:20px;column-gap:20px}
+  .fa-touch-row>:is(.fa-btn:not(.fa-btn--touch-compact),.fa-touch)::after,
+  .fa-touch-row>* :is(.fa-btn:not(.fa-btn--touch-compact),.fa-touch)::after{left:auto;right:auto;inset-inline-start:min(calc(-1 * var(--fa-touch-border,0px)),calc((100% - 44px) / 2));inset-inline-end:min(calc(-1 * var(--fa-touch-border,0px)),calc((100% - 44px) / 2));top:50%;width:auto;min-width:0;height:max(100%,44px);min-height:44px;transform:translateY(-50%)}
+  .fa-touch-row>:not(:first-child):is(.fa-btn:not(.fa-btn--touch-compact),.fa-touch)::after,
+  .fa-touch-row>:not(:first-child) :is(.fa-btn:not(.fa-btn--touch-compact),.fa-touch)::after{inset-inline-start:max(min(calc(-1 * var(--fa-touch-border,0px)),calc((100% - 44px) / 2)),calc(-0.5 * var(--fa-touch-gap,0px) - var(--fa-touch-border,0px)))}
+  .fa-touch-row>:not(:last-child):is(.fa-btn:not(.fa-btn--touch-compact),.fa-touch)::after,
+  .fa-touch-row>:not(:last-child) :is(.fa-btn:not(.fa-btn--touch-compact),.fa-touch)::after{inset-inline-end:max(min(calc(-1 * var(--fa-touch-border,0px)),calc((100% - 44px) / 2)),calc(-0.5 * var(--fa-touch-gap,0px) - var(--fa-touch-border,0px)))}
+  .fa-btn--touch-compact::after{min-width:var(--fa-ctrl);min-height:var(--fa-ctrl)}
+}
+/* A compact button keeps its 32 box on touch: a bar of icon buttons stays as tall as the bar. */
+@media (max-width:767.98px),(pointer:coarse){
+  .fa-btn--touch-compact{width:var(--fa-ctrl);height:var(--fa-ctrl)}
+}

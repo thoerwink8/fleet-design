@@ -7,3 +7,6 @@
 /* checkbox with its text: the whole line is the click target, 32 high */
 .fa-check-label{display:inline-flex;align-items:center;gap:var(--fa-space-2);min-height:var(--fa-row-1);font:400 14px/20px var(--fa-font-sans);cursor:pointer}
 .fa-check-label:has([data-disabled]){color:var(--fa-fg-muted);cursor:not-allowed}
+/* under 640 the box is 18 for touch; the tick is 14 inside it */
+@media (max-width:639.98px){.fa-checkbox{width:18px;height:18px}.fa-checkbox .fa-ic{width:14px;height:14px}}
+.fa-checkbox[aria-invalid=true]{border-color:var(--fa-danger)}

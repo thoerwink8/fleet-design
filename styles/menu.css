@@ -29,3 +29,19 @@
 .fa-sep{margin:var(--fa-space-2) calc(-1 * var(--fa-space-2))}
 /* the popup itself takes focus when it opens; the ring belongs on the item inside, never around the whole layer */
 .fa-pop:focus-visible{outline:none;outline-offset:0}
+/* Flush popup: the surface and border stay, the padding goes (a colour well, an edge-to-edge list). */
+.fa-pop--flush{padding:0}
+/* Menu and popup items. Touch: the row keeps 32, ::after makes a 44 hit area. The label is not selectable, focus shows as the row fill (no outline), disabled rows take no pointer. */
+@media (pointer:coarse){.fa-item{position:relative}.fa-item::after{content:"";position:absolute;inset-inline:0;inset-block:calc((var(--fa-ctrl) - 44px) / 2)}}
+.fa-item{user-select:none}
+.fa-item:focus-visible{outline:none}
+.fa-item:is([disabled],[data-disabled],[aria-disabled=true]){pointer-events:none}
+/* touch density: 40 rows */
+.fa-item--touch{--fa-ctrl:var(--fa-ctrl-lg)}
+/* leading icon: 16, muted; a danger item colours its icon danger */
+.fa-item>.fa-ic:first-child:not(.end,.tick){flex:none;pointer-events:none;color:var(--fa-fg-muted)}
+.fa-item--danger>.fa-ic:first-child:not(.end,.tick){color:var(--fa-danger)}
+.fa-item .end{margin-inline-start:auto}
+/* a checked radio item shows the selected fill even without a tick */
+.fa-item[role=menuitemradio]:is([data-checked],[aria-checked=true]){background-color:var(--fa-selected)}
+.fa-item[role=option]:not([aria-selected=true]) .tick{visibility:hidden}

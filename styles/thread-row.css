@@ -7,12 +7,14 @@
 .fa-trow .acts{display:none;gap:0}
 .fa-trow .acts .fa-icon-btn{width:var(--fa-ctrl-xs);height:var(--fa-ctrl-xs)}
 .fa-trow:hover .acts,.fa-trow:focus-within .acts{display:inline-flex}
-.fa-trow:hover .tm,.fa-trow:focus-within .tm{display:none}
+.fa-trow:has(.acts):is(:hover,:focus-within) .tm{display:none}
+/* Hover swaps the time for the wider actions, which would push a control ahead of them off the pointer. With a count button the whole .pr cluster moves after the actions, at the row edge. Fine pointers only; touch keeps the time and the actions side by side. */
+@media (pointer:fine){.fa-trow .end>.pr:has(.fa-count-btn){order:1}}
+.fa-trow .pr .fa-count-btn{display:inline-flex;align-items:center;gap:var(--fa-space-1);height:var(--fa-ctrl-xs);padding:0;border:0;background:transparent;color:var(--fa-fg-muted);font:400 12px/16px var(--fa-font-sans);font-variant-numeric:tabular-nums;cursor:pointer}
 .fa-trow .lead{display:flex;align-items:center;justify-content:center;align-self:start;height:20px}
 .fa-trow .end{display:flex;align-items:center;justify-content:flex-end;align-self:start;height:20px}
 .fa-trow .l2{display:flex;align-items:center;gap:var(--fa-space-2)}
-/* ThreadRow densities. row-1 (32, default, long lists like 最近 / 工作区): agent + title + time.
-   row-2 (52, only the 等你处理 group): agent + title + time, second line is the reason. */
+/* ThreadRow density: one-line rows only, 32 (row-1). Two-line rows are for changes, expanded tasks and menu items, not sidebar threads. */
 .fa-trow--1{min-height:var(--fa-row-1);padding-block:var(--fa-space-1)}
 .fa-trow--1 .lead,.fa-trow--1 .end{align-self:center}
 .fa-glist{display:flex;flex-direction:column}
@@ -27,15 +29,35 @@
 .fa-batch .is-danger{color:var(--fa-danger)}
 .fa-batch .fa-btn--sm{padding:0 var(--fa-space-1)}
 .fa-trow.is-picked{background-color:var(--fa-selected)}
-/* ThreadRow: 52 two-line (等你处理), 32 one-line; panel keeps 8 around its rows */
+/* ThreadRow: one-line rows (32); the panel keeps 8 around its rows */
 .fa-trow{column-gap:var(--fa-space-icon-gap);padding:calc(var(--fa-space-row-y) - var(--fa-space-row-seam)) var(--fa-space-row-x)}
 .fa-trow--1{padding-block:var(--fa-space-1)}
 .fa-trow .end{gap:var(--fa-space-2);padding-left:var(--fa-space-1)}
 .fa-ghead{padding:0 var(--fa-space-row-x);height:var(--fa-ctrl)}
+/* a collapsible group header: the 32px .fa-ghead as a button; hover and keyboard focus wash it, and its text goes to --fa-fg */
+.fa-ghead--btn{width:100%;border:0;border-radius:var(--fa-radius-md);background-color:transparent;text-align:left;cursor:pointer;--fa-hv:linear-gradient(var(--fa-hover),var(--fa-hover))}
+.fa-ghead--btn:hover,.fa-ghead--btn:focus-visible{background-image:var(--fa-hv);color:var(--fa-fg)}
 .fa-batch{padding:0 var(--fa-space-1) 0 var(--fa-space-row-x);margin-bottom:var(--fa-space-2)}
 .fa-batch{gap:var(--fa-space-2)}
 .fa-batch{container:batch / inline-size}
-@container batch (max-width: 319px){
+/* The "..." menu stays at every width: it holds every batch action, so spreading the bar out only adds shortcuts and never removes a way to reach one. The container query measures the bar's content box: a 286px content width is a 319px sidebar, so a 320px sidebar spreads out. */
+.fa-batch .fa-batch__more{display:inline-flex}
+@container batch (max-width: 286px){
   .fa-batch .is-overflow{display:none}
-  .fa-batch .fa-batch__more{display:inline-flex}
 }
+/* one-line sidebar rows: an 8px status gutter, the dot's width */
+.fa-trow--1{grid-template-columns:8px minmax(0,1fr) auto;column-gap:var(--fa-space-icon-gap)}
+/* the rename field takes the row's title type and fills the title column */
+.fa-trow .rename{width:100%;min-width:0;border:0;padding:0;background:transparent;color:inherit;font:400 14px/20px var(--fa-font-sans);outline:none}
+/* a pending title fades; the row keeps its place */
+.fa-trow .t.is-pending{opacity:.55}
+/* icon buttons at the row's end are 24 */
+.fa-trow .end>.fa-icon-btn{width:var(--fa-ctrl-xs);height:var(--fa-ctrl-xs)}
+/* a nested session row steps in by one status gutter, so its dot lines up under the parent's title; it stacks above the parent's 44 hit areas */
+.fa-trow-nest{position:relative;z-index:1;margin:0;padding:0 0 0 calc(8px + var(--fa-space-icon-gap));list-style:none}
+/* a nested row has no actions to swap in on a fine pointer, so its time stays put */
+@media (pointer:fine){.fa-trow-nest .fa-trow:is(:hover,:focus-within) .tm{display:inline}.fa-trow-nest .fa-trow:is(:hover,:focus-within) .acts{display:none}}
+/* touch: the time and the actions sit side by side, and nothing moves */
+@media (pointer:coarse){.fa-trow .acts{display:inline-flex}.fa-trow:has(.acts):is(:hover,:focus-within) .tm{display:inline}}
+/* a danger batch action keeps its danger colour on the button itself */
+.fa-batch .is-danger .fa-btn:not(:is([disabled],[aria-disabled=true],[data-disabled])){color:var(--fa-danger)}

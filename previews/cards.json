@@ -25,6 +25,11 @@
     "subtitle": "2 到 4 项的互斥切换，改完立即生效"
   },
   {
+    "name": "Controls",
+    "group": "Actions",
+    "subtitle": "开关按钮、单选、数字输入：按下、禁用、窄屏高度"
+  },
+  {
     "name": "Input",
     "group": "Inputs",
     "subtitle": "单行输入、说明、出错、禁用"
@@ -87,7 +92,7 @@
   {
     "name": "ThreadRow",
     "group": "Session",
-    "subtitle": "会话列表行：单行 32（默认）和两行 52（等你处理），智能体位 + 角标圆点"
+    "subtitle": "会话列表行：单行 32（默认），智能体位 + 角标圆点，行尾有 PR 标记或子会话数量按钮"
   },
   {
     "name": "StatusTag",

@@ -3,6 +3,8 @@
 .fa-cmd{display:flex;flex-direction:column;width:640px;max-width:100%;padding:var(--fa-space-2);overflow:hidden}
 .fa-cmd__in{display:flex;align-items:center;gap:var(--fa-space-2);flex-shrink:0;height:48px;padding:0 var(--fa-space-4);border-bottom:var(--fa-bw-1) solid var(--fa-border);color:var(--fa-fg-muted)}
 .fa-cmd__in input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:400 14px/20px var(--fa-font-sans);color:var(--fa-fg)}
+/* A field with .fa-input inside the palette takes the palette's frameless look: .fa-input's focus outline and frame rule outrank .fa-cmd__in input, so this names the pair. */
+.fa-cmd__in input.fa-input,.fa-cmd__in input.fa-input:focus-visible{height:100%;padding:0;border:0;border-radius:0;outline:0;background:transparent}
 .fa-cmd__in input::placeholder{color:var(--fa-fg-muted)}
 .fa-cmd__list{flex:1 1 auto;min-height:0;padding:var(--fa-space-1) var(--fa-space-2) var(--fa-space-2);max-height:368px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--fa-border) transparent}
 .fa-cmd__list .fa-glabel{padding:var(--fa-space-2) var(--fa-space-3) var(--fa-space-1)}
@@ -48,3 +50,18 @@
 /* Modal layer: centred, 15% from the top of the viewport, and no taller than what remains under that offset plus a 32px bottom gap. A product does not position it. An empty result says so in one muted line. */
 .fa-cmd--modal{position:fixed;top:15%;left:50%;z-index:41;transform:translateX(-50%);max-width:calc(100% - 2 * var(--fa-space-4));max-height:calc(100vh - 15vh - var(--fa-space-8))}
 .fa-cmd__empty{display:flex;align-items:center;min-height:var(--fa-ctrl);padding:0 var(--fa-space-row-x);font:400 14px/20px var(--fa-font-sans);color:var(--fa-fg-muted)}
+/* a button row takes the page's button reset, so it reads as a row */
+button.fa-cmd__row{border-inline:0;font:inherit;text-align:start;color:inherit}
+/* one moving highlight: arrows and pointer both set it; only the highlighted row paints a wash, and a checked row keeps the selected fill until it is highlighted */
+.fa-cmd__row:hover:not([data-highlighted]):not([data-palette-active]){background-image:none}
+.fa-cmd__row[data-highlighted]:not([aria-disabled=true]),.fa-cmd__row[data-palette-active]:not([aria-disabled=true]){background-image:linear-gradient(var(--fa-hover),var(--fa-hover))}
+.fa-cmd__row[aria-checked=true]:not([aria-disabled=true]):not([data-highlighted]):not([data-palette-active]){background-color:var(--fa-selected);background-image:none}
+/* a disabled row that still gets a highlight attribute paints nothing */
+.fa-cmd__row[aria-disabled=true][data-highlighted],.fa-cmd__row[aria-disabled=true][data-palette-active]{background-color:transparent;background-image:none}
+/* the title line centres everything that is not text (pin button, checkbox, swatches) */
+.fa-cmd__row .l1>:not(.x,.st,.tm,kbd,.fa-ic){align-self:center}
+/* a 32 project thumbnail in the lead column; the 16 lead would clip it */
+.fa-cmd__thumb{width:32px;height:32px}
+.fa-cmd__row.has-lead:has(.fa-cmd__thumb){grid-template-columns:auto minmax(0,1fr)}
+.fa-cmd__row.has-lead:has(.fa-cmd__thumb)>.lead{height:auto;min-height:20px;align-self:center}
+@media (pointer:coarse){.fa-cmd__row::after{content:"";position:absolute;inset-inline:0;top:50%;height:44px;transform:translateY(-50%)}}

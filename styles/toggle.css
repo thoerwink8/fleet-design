@@ -1,0 +1,30 @@
+/* Toggle: a pressable item outside a segmented control. 32 by default, 28 with --sm; --xs (24) only inside a bar or row at least 32 high. Pressed is the panel fill with a fg-muted outline, so it stays apart from the hover wash. */
+.fa-toggle{display:inline-flex;align-items:center;justify-content:center;gap:var(--fa-space-1);flex:none;height:var(--fa-ctrl);padding:0 var(--fa-space-3);border:var(--fa-bw-1) solid transparent;border-radius:var(--fa-radius-md);background:transparent;color:var(--fa-fg-muted);font:500 14px/20px var(--fa-font-sans);white-space:nowrap;cursor:pointer;--fa-hv:linear-gradient(var(--fa-hover),var(--fa-hover))}
+.fa-toggle:hover:not(:is([disabled],[aria-disabled=true],[data-disabled],[aria-pressed=true],[data-pressed])){background-image:var(--fa-hv);color:var(--fa-fg)}
+.fa-toggle:is([aria-pressed=true],[data-pressed]){background-color:var(--fa-panel);border-color:var(--fa-fg-muted);color:var(--fa-fg)}
+.fa-toggle--outline{border-color:var(--fa-border);background-color:var(--fa-bg)}
+.fa-toggle--outline:is([aria-pressed=true],[data-pressed]){background-color:var(--fa-panel);border-color:var(--fa-fg-muted)}
+.fa-toggle--ghost{color:var(--fa-fg)}
+.fa-toggle:is([disabled],[aria-disabled=true],[data-disabled]){background-color:transparent;background-image:none;border-color:transparent;color:var(--fa-fg-muted);cursor:not-allowed;text-decoration:line-through;text-decoration-color:var(--fa-border)}
+.fa-toggle--outline:is([disabled],[aria-disabled=true],[data-disabled]){border-color:var(--fa-border)}
+.fa-toggle--sm{height:var(--fa-ctrl-sm)}
+.fa-toggle--xs{height:var(--fa-ctrl-xs);padding:0 var(--fa-space-2);gap:var(--fa-space-1);border-radius:var(--fa-radius-sm);font:500 12px/16px var(--fa-font-sans)}
+/* Below 640 a touch target is taller: default 36, sm 32, xs 28. */
+@media (max-width:639.98px){
+  .fa-toggle{height:calc(var(--fa-ctrl) + var(--fa-space-1))}
+  .fa-toggle--sm{height:var(--fa-ctrl)}
+  .fa-toggle--xs{height:var(--fa-ctrl-sm)}
+}
+
+/* Radio: a 16 round control in a radio group, 18 below 640 for touch. Checked is the neutral fg fill with a bg dot, the same as a checked checkbox. */
+.fa-radio{position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;width:16px;height:16px;padding:0;border:var(--fa-bw-1) solid var(--fa-fg-muted);border-radius:var(--fa-radius-full);background:var(--fa-bg);cursor:pointer}
+.fa-radio:hover:not(:is([disabled],[data-disabled],[aria-disabled=true],[data-checked],[aria-checked=true])){background-image:linear-gradient(var(--fa-hover),var(--fa-hover))}
+.fa-radio:is([data-checked],[aria-checked=true]){border-color:var(--fa-fg);background:var(--fa-fg)}
+.fa-radio:is([data-checked],[aria-checked=true])::after{content:"";width:6px;height:6px;border-radius:var(--fa-radius-full);background:var(--fa-bg)}
+.fa-radio:is([disabled],[data-disabled],[aria-disabled=true]){border-color:var(--fa-border);background:var(--fa-panel);cursor:not-allowed}
+.fa-radio:is([disabled],[data-disabled],[aria-disabled=true]):is([data-checked],[aria-checked=true]){border-color:var(--fa-fg-muted);background:var(--fa-fg-muted)}
+.fa-radio[aria-invalid=true]{border-color:var(--fa-danger)}
+@media (max-width:639.98px){
+  .fa-radio{width:18px;height:18px}
+  .fa-radio:is([data-checked],[aria-checked=true])::after{width:8px;height:8px}
+}
