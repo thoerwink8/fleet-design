@@ -15,3 +15,9 @@
 .fa-dialog--modal{position:fixed;top:50%;left:50%;z-index:41;transform:translate(-50%,-50%);max-width:calc(100% - 2 * var(--fa-space-4));max-height:calc(100% - 2 * var(--fa-space-4));overflow:auto}
 .fa-dialog:focus-visible{outline:none;outline-offset:0}
 .fa-dialog{--fa-ring:var(--fa-overlay)}
+/* Sectioned dialog: head, body and foot each own their inset, so a scroll area reaches the surface edges and the foot can sit flush on the bottom. */
+.fa-dialog--sectioned{padding:0;gap:0}
+.fa-dialog--sectioned>.fa-dialog__head{display:flex;flex-direction:column;gap:var(--fa-space-2);padding:var(--fa-space-5) var(--fa-space-5) var(--fa-space-4)}
+.fa-dialog--sectioned>.fa-dialog__body{padding:0 var(--fa-space-5)}
+.fa-dialog--sectioned>.fa-dialog__foot{padding:var(--fa-space-4) var(--fa-space-5) var(--fa-space-5)}
+@media (max-width:639.98px){.fa-dialog--sectioned{border-radius:0}}

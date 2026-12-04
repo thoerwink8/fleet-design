@@ -29,3 +29,5 @@
 .fa-sep{margin:var(--fa-space-2) calc(-1 * var(--fa-space-2))}
 /* the popup itself takes focus when it opens; the ring belongs on the item inside, never around the whole layer */
 .fa-pop:focus-visible{outline:none;outline-offset:0}
+/* Flush popup: the surface and border stay, the padding goes (a colour well, an edge-to-edge list). */
+.fa-pop--flush{padding:0}

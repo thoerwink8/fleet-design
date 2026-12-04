@@ -1,0 +1,18 @@
+/* Number field: a framed input with a stepper on each side. The steppers sit inside the frame, so the frame sets the height: 32, or 28 with --sm. */
+.fa-number{display:inline-flex;align-items:stretch;max-width:100%;height:var(--fa-ctrl);border:var(--fa-bw-1) solid var(--fa-border);border-radius:var(--fa-radius-md);background:var(--fa-bg);color:var(--fa-fg);overflow:hidden;cursor:text}
+.fa-number--sm{height:var(--fa-ctrl-sm)}
+.fa-number:focus-within{border-color:var(--fa-accent);outline:var(--fa-bw-focus) solid var(--fa-focus-ring);outline-offset:0}
+.fa-number:has(.fa-number__input:disabled){background:var(--fa-panel);color:var(--fa-fg-muted);border-color:var(--fa-border);cursor:not-allowed}
+.fa-number:has(.fa-number__input[aria-invalid=true]){border-color:var(--fa-danger)}
+.fa-number__input{flex:1;min-width:3ch;height:var(--fa-ctrl-sm);align-self:center;border:0;outline:0;background:transparent;color:inherit;font:400 14px/20px var(--fa-font-sans);font-variant-numeric:tabular-nums;text-align:center;appearance:textfield}
+.fa-number__input::-webkit-inner-spin-button,.fa-number__input::-webkit-outer-spin-button{appearance:none}
+.fa-number__input::placeholder{color:var(--fa-fg-muted)}
+.fa-number__step{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;height:var(--fa-ctrl-sm);align-self:center;padding:0 var(--fa-space-3);border:0;border-radius:var(--fa-radius-sm);background:transparent;color:var(--fa-fg-muted);cursor:pointer}
+.fa-number__step svg{width:16px;height:16px}
+.fa-number__step:hover:not(:is([disabled],[data-disabled])){color:var(--fa-fg);background-image:linear-gradient(var(--fa-hover),var(--fa-hover))}
+.fa-number__step:is([disabled],[data-disabled]){color:var(--fa-fg-muted);cursor:not-allowed}
+.fa-number--sm .fa-number__step,.fa-number--sm .fa-number__input{height:var(--fa-ctrl-xs)}
+/* On touch the field keeps its size; only the steppers' hit area grows to 44. */
+@media (pointer:coarse){
+  .fa-number__step::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+}

@@ -1,0 +1,24 @@
+/* Touch hit area on a coarse pointer. The visual control keeps its size; ::after grows the box to 44 from its centre.
+   In a .fa-touch-row, the overlap between neighbours is capped at half the row gap, so two hit areas meet at the midpoint and neither steals the other's click. */
+@media (pointer:coarse){
+  .fa-touch{position:relative;--fa-touch-border:var(--fa-bw-1)}
+  .fa-touch::after{content:"";position:absolute;top:50%;left:50%;width:100%;height:100%;min-width:44px;min-height:44px;transform:translate(-50%,-50%)}
+  .fa-touch--y::after{min-width:0}
+  .fa-btn,.fa-toggle,.fa-touch--bordered{--fa-touch-border:var(--fa-bw-1)}
+  .fa-touch-row--gap-1{--fa-touch-gap:4px;column-gap:4px}
+  .fa-touch-row--gap-2{--fa-touch-gap:8px;column-gap:8px}
+  .fa-touch-row--gap-3{--fa-touch-gap:12px;column-gap:12px}
+  .fa-touch-row--gap-4{--fa-touch-gap:16px;column-gap:16px}
+  .fa-touch-row--gap-5{--fa-touch-gap:20px;column-gap:20px}
+  .fa-touch-row>:is(.fa-btn:not(.fa-btn--touch-compact),.fa-touch)::after,
+  .fa-touch-row>* :is(.fa-btn:not(.fa-btn--touch-compact),.fa-touch)::after{left:auto;right:auto;inset-inline-start:min(calc(-1 * var(--fa-touch-border,0px)),calc((100% - 44px) / 2));inset-inline-end:min(calc(-1 * var(--fa-touch-border,0px)),calc((100% - 44px) / 2));top:50%;width:auto;min-width:0;height:max(100%,44px);min-height:44px;transform:translateY(-50%)}
+  .fa-touch-row>:not(:first-child):is(.fa-btn:not(.fa-btn--touch-compact),.fa-touch)::after,
+  .fa-touch-row>:not(:first-child) :is(.fa-btn:not(.fa-btn--touch-compact),.fa-touch)::after{inset-inline-start:max(min(calc(-1 * var(--fa-touch-border,0px)),calc((100% - 44px) / 2)),calc(-0.5 * var(--fa-touch-gap,0px) - var(--fa-touch-border,0px)))}
+  .fa-touch-row>:not(:last-child):is(.fa-btn:not(.fa-btn--touch-compact),.fa-touch)::after,
+  .fa-touch-row>:not(:last-child) :is(.fa-btn:not(.fa-btn--touch-compact),.fa-touch)::after{inset-inline-end:max(min(calc(-1 * var(--fa-touch-border,0px)),calc((100% - 44px) / 2)),calc(-0.5 * var(--fa-touch-gap,0px) - var(--fa-touch-border,0px)))}
+  .fa-btn--touch-compact::after{min-width:var(--fa-ctrl);min-height:var(--fa-ctrl)}
+}
+/* A compact button keeps its 32 box on touch: a bar of icon buttons stays as tall as the bar. */
+@media (max-width:767.98px),(pointer:coarse){
+  .fa-btn--touch-compact{width:var(--fa-ctrl);height:var(--fa-ctrl)}
+}

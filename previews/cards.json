@@ -25,6 +25,11 @@
     "subtitle": "2 到 4 项的互斥切换，改完立即生效"
   },
   {
+    "name": "Controls",
+    "group": "Actions",
+    "subtitle": "开关按钮、单选、数字输入：按下、禁用、窄屏高度"
+  },
+  {
     "name": "Input",
     "group": "Inputs",
     "subtitle": "单行输入、说明、出错、禁用"
