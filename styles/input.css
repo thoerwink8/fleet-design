@@ -13,6 +13,19 @@
 .fa-field{gap:var(--fa-space-2)}
 /* input with a prefix or suffix (unit, protocol, search icon): the frame is .fa-input, the inner input has no frame of its own */
 .fa-input--group{display:flex;align-items:center;gap:var(--fa-space-2);cursor:text}
+.fa-input--sm:not(textarea){height:var(--fa-ctrl)}
+.fa-input--compact:not(textarea){height:var(--fa-ctrl-sm)}
+.fa-input--group:has(.fa-input--sm){min-height:var(--fa-ctrl)}
+.fa-input--group:has(.fa-input--compact){min-height:var(--fa-ctrl-sm)}
+.fa-input--group[data-variant=popover]{border-radius:var(--fa-radius-lg);padding-inline:var(--fa-space-3)}
+.fa-input--group[data-variant=ghost]{border-color:transparent;background:transparent}
+.fa-input--group[data-variant=ghost]:hover:not(:has(.fa-input__control:disabled)){background:var(--fa-hover)}
+.fa-input--group[data-variant=ghost]:has(.fa-input__control:focus-visible){background:var(--fa-bg)}
+textarea.fa-input{height:auto;min-height:72px;padding:var(--fa-space-2) var(--fa-space-3);field-sizing:content;overflow-wrap:anywhere}
+.fa-input[type=search]::-webkit-search-cancel-button,.fa-input[type=search]::-webkit-search-decoration,.fa-input[type=search]::-webkit-search-results-button,.fa-input[type=search]::-webkit-search-results-decoration{appearance:none}
+.fa-input[type=number]::-webkit-inner-spin-button,.fa-input[type=number]::-webkit-outer-spin-button{appearance:none}
+.fa-input[type=number]{appearance:textfield}
+.fa-input[type=file]::file-selector-button{margin-inline-end:var(--fa-space-3);background:transparent;border:0;font-weight:500;color:var(--fa-fg)}
 .fa-input--group:has(.fa-input__control:focus-visible){outline:var(--fa-bw-focus) solid var(--fa-focus-ring);outline-offset:0;border-color:var(--fa-accent)}
 .fa-input--group:has(.fa-input__control:disabled){background:var(--fa-panel);color:var(--fa-fg-muted);border-color:var(--fa-border);cursor:not-allowed}
 .fa-input--group:has(.fa-input__control[aria-invalid=true]){border-color:var(--fa-danger)}

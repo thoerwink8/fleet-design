@@ -12,6 +12,15 @@
    aria-busy is the loading state: it stays focusable and keeps its fill, so it is not painted as disabled. */
 .fa-btn:is([disabled],[aria-disabled=true],[data-disabled]):not([aria-busy=true]){cursor:not-allowed;background-color:transparent;background-image:none;border-color:var(--fa-border);color:var(--fa-fg-muted)}
 .fa-btn:not(.fa-btn--primary):not(.fa-btn--danger):not(.fa-btn--secondary):not(.fa-btn--danger-secondary):is([disabled],[aria-disabled=true],[data-disabled]):not([aria-busy=true]){border-color:transparent}
+/* Multi-line label: the height grows with the text on the 4px grid. One line still lands on the control height. */
+.fa-btn--multiline{height:auto;min-height:var(--fa-ctrl);padding-block:var(--fa-space-1);white-space:normal}
+.fa-btn--sm.fa-btn--multiline{min-height:var(--fa-ctrl-sm)}
+/* Link: a button in the shape of a link. Its underline appears only on hover or press, so it reads as a button, not as the always-underlined .fa-link. */
+.fa-btn--link{text-underline-offset:var(--fa-space-1)}
+.fa-btn--link:not(:is([disabled],[aria-disabled=true],[data-disabled])):is(:hover,:active){background-image:none;text-decoration:underline}
+/* Compact touch target: on a coarse pointer or below 768px it keeps the control height, so it sits in a bar at 32 instead of growing to 44. The 44px hit area still comes from ::after where the pointer is coarse. */
+@media (pointer:coarse){.fa-btn--touch-compact::after{min-width:var(--fa-ctrl);min-height:var(--fa-ctrl)}}
+@media (max-width:767.98px),(pointer:coarse){.fa-btn--touch-compact{width:var(--fa-ctrl);height:var(--fa-ctrl)}}
 /* A toggle that is on keeps the neutral selected fill, not the hover gradient, so idle, hover and pressed read as three states. Declared after the disabled rule above so a pressed disabled toggle keeps its fill and reads as pressed. */
 .fa-btn[aria-pressed=true]:not(:is([disabled],[aria-disabled=true],[data-disabled])){background-color:var(--fa-selected);background-image:none}
 .fa-btn[aria-pressed=true]:is([disabled],[aria-disabled=true],[data-disabled]){background-color:var(--fa-selected);background-image:none;color:var(--fa-fg-muted)}
