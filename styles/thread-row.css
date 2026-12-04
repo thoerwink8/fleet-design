@@ -14,8 +14,7 @@
 .fa-trow .lead{display:flex;align-items:center;justify-content:center;align-self:start;height:20px}
 .fa-trow .end{display:flex;align-items:center;justify-content:flex-end;align-self:start;height:20px}
 .fa-trow .l2{display:flex;align-items:center;gap:var(--fa-space-2)}
-/* ThreadRow densities. row-1 (32, default, long lists like 最近 / 工作区): agent + title + time.
-   row-2 (52, only the 等你处理 group): agent + title + time, second line is the reason. */
+/* ThreadRow density: one-line rows only, 32 (row-1). Two-line rows are for changes, expanded tasks and menu items, not sidebar threads. */
 .fa-trow--1{min-height:var(--fa-row-1);padding-block:var(--fa-space-1)}
 .fa-trow--1 .lead,.fa-trow--1 .end{align-self:center}
 .fa-glist{display:flex;flex-direction:column}
@@ -30,7 +29,7 @@
 .fa-batch .is-danger{color:var(--fa-danger)}
 .fa-batch .fa-btn--sm{padding:0 var(--fa-space-1)}
 .fa-trow.is-picked{background-color:var(--fa-selected)}
-/* ThreadRow: 52 two-line (等你处理), 32 one-line; panel keeps 8 around its rows */
+/* ThreadRow: one-line rows (32); the panel keeps 8 around its rows */
 .fa-trow{column-gap:var(--fa-space-icon-gap);padding:calc(var(--fa-space-row-y) - var(--fa-space-row-seam)) var(--fa-space-row-x)}
 .fa-trow--1{padding-block:var(--fa-space-1)}
 .fa-trow .end{gap:var(--fa-space-2);padding-left:var(--fa-space-1)}
