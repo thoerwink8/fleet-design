@@ -22,7 +22,7 @@ const AG = { C: 'Claude Code', K: 'Kimi Code', X: 'Codex', A: 'Antigravity' };
 const T = [
   { id: 2, g: 1, ag: 'K', t: 'a91f03c2', s: '上一轮中断了：引擎进程退出', st: 'error', tag: '出错了', tm: '1 小时', why: '上一轮中断了：引擎进程退出（代码 1）。打开会话，点「继续」。' },
   { id: 3, g: 1, ag: 'C', t: '修复 sandbox 目录读取', s: 'PR #29 开着 · 测试 14 个通过', st: 'new', tag: '有新回复', tm: '昨天', unread: true, pr: 'open' },
-  { id: 1, g: 2, ag: 'C', t: '排查登录超时', st: 'running', tag: '运行中', tm: '3 分', pr: 'open' },
+  { id: 1, g: 2, ag: 'C', t: '排查登录超时', st: 'running', tag: '运行中', tm: '3 分', pr: 'open', nest: 2 },
   { id: 4, g: 2, ag: 'X', t: '给 Table 数字列换成 tabular-nums', st: 'ring', tag: '排队中', tm: '2 天' },
   { id: 5, g: 2, ag: 'C', t: '重命名会话标题', st: '', tag: '已完成', tm: '3 天', pr: 'merged' },
   { id: 6, g: 2, ag: 'A', t: '整理 Composer 的紧凑变体和输入框下状态条', st: '', tag: '已完成', tm: '5 天' },
@@ -36,7 +36,7 @@ function row(x) {
   return '<div class="fa-trow' + (two ? '' : ' fa-trow--1') + (x.unread ? ' is-unread' : '') + (multi && picked.has(x.id) ? ' is-picked' : '') + '" tabindex="0" role="option" aria-selected="' + (x.id === selId) + '" data-id="' + x.id + '" title="' + AG[x.ag] + ' · ' + x.tag + '">'
     + '<span class="lead">' + (multi ? '<span class="fa-checkbox" role="checkbox" tabindex="-1" aria-label="选择 ' + x.t + '" aria-checked="' + picked.has(x.id) + '"' + (picked.has(x.id) ? ' data-checked>' + ic('check') : '>') + '</span>' : (x.why ? '<button class="fa-icon-btn" data-why="' + x.id + '" aria-label="' + x.tag + '，查看原因" style="width:16px;height:20px">' + lead(x) + '</button>' : lead(x))) + '</span>'
     + '<div style="min-width:0"><div class="t">' + x.t + '</div>' + (two ? '<div class="s">' + x.s + '</div>' : '') + '</div>'
-    + '<span class="end">' + (x.pr ? '<span class="pr ' + (x.pr === 'open' ? 'fa-pr-open' : 'fa-pr-merged') + '" role="img" aria-label="关联 PR ' + (x.pr === 'open' ? '开着' : '已合并') + '" title="关联 PR ' + (x.pr === 'open' ? '开着' : '已合并') + '">' + ic(x.pr === 'open' ? 'prOpen' : 'prMerged') + '</span>' : '') + '<span class="tm">' + x.tm + '</span>' + (multi ? '' : '<span class="acts"><button class="fa-icon-btn" data-arc="' + x.id + '" aria-label="归档对话">' + ic('archive') + '</button><button class="fa-icon-btn" aria-label="更多操作">' + ic('more') + '</button></span>') + '</span></div>';
+    + '<span class="end">' + (x.pr || x.nest ? '<span class="pr' + (x.pr ? ' ' + (x.pr === 'open' ? 'fa-pr-open' : 'fa-pr-merged') : '') + '">' + (x.pr ? '<span role="img" aria-label="关联 PR ' + (x.pr === 'open' ? '开着' : '已合并') + '" title="关联 PR ' + (x.pr === 'open' ? '开着' : '已合并') + '">' + ic(x.pr === 'open' ? 'prOpen' : 'prMerged') + '</span>' : '') + (x.nest ? '<button class="fa-count-btn" aria-label="展开 ' + x.nest + ' 个子会话">' + ic('chevR') + x.nest + '</button>' : '') + '</span>' : '') + '<span class="tm">' + x.tm + '</span>' + (multi ? '' : '<span class="acts"><button class="fa-icon-btn" data-arc="' + x.id + '" aria-label="归档对话">' + ic('archive') + '</button><button class="fa-icon-btn" aria-label="更多操作">' + ic('more') + '</button></span>') + '</span></div>';
 }
 function draw() {
   $('#g1').innerHTML = T.filter(x => x.g === 1).map(row).join('');
