@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react';
 /** Nothing here yet: say why it is empty and what to press next. */
-export declare function Empty({ title, children, icon, className }: {
-    title: string;
+export declare function Empty({ title, desc, action, children, icon, className, }: {
+    title: ReactNode;
+    desc?: ReactNode;
+    /** What to press next. */
+    action?: ReactNode;
     children?: ReactNode;
     icon?: ReactNode;
     className?: string;

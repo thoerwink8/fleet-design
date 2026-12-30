@@ -13,6 +13,8 @@ export function PopoverContent({
   side = 'bottom',
   align = 'center',
   sideOffset = 6,
+  collisionPadding = 12,
+  anchor,
   className,
   children,
   ...props
@@ -20,12 +22,22 @@ export function PopoverContent({
   side?: 'top' | 'bottom' | 'left' | 'right';
   align?: 'start' | 'center' | 'end';
   sideOffset?: number;
+  collisionPadding?: ComponentProps<typeof Base.Positioner>['collisionPadding'];
+  /** Hang from something other than the trigger: an element or a ref to it. */
+  anchor?: ComponentProps<typeof Base.Positioner>['anchor'];
   className?: string;
   children?: ReactNode;
 }) {
   return (
     <Base.Portal>
-      <Base.Positioner className="z-80 outline-none" side={side} align={align} sideOffset={sideOffset} collisionPadding={12}>
+      <Base.Positioner
+        className="z-80 outline-none"
+        side={side}
+        align={align}
+        sideOffset={sideOffset}
+        collisionPadding={collisionPadding}
+        {...(anchor ? { anchor } : {})}
+      >
         <Base.Popup
           data-slot="popover"
           className={cn(
@@ -38,5 +50,17 @@ export function PopoverContent({
         </Base.Popup>
       </Base.Positioner>
     </Base.Portal>
+  );
+}
+
+/** The small point toward what opened it; put it inside `PopoverContent`. */
+export function PopoverArrow({ className }: { className?: string }) {
+  return (
+    <Base.Arrow
+      className={cn(
+        'size-2.5 rotate-45 border-border bg-popover data-[side=bottom]:-top-1.5 data-[side=bottom]:border-t data-[side=bottom]:border-l data-[side=left]:-right-1.5 data-[side=left]:border-t data-[side=left]:border-r data-[side=right]:-left-1.5 data-[side=right]:border-b data-[side=right]:border-l data-[side=top]:-bottom-1.5 data-[side=top]:border-r data-[side=top]:border-b',
+        className,
+      )}
+    />
   );
 }
