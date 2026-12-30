@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -89,6 +89,48 @@ export default async function uiCheck() {
       else process.env.CI = ci;
       rmSync(tmp, { recursive: true, force: true });
     }
+  });
+  run('a page may import only the entry stylesheet', () => {
+    const files = { ...clean, 'old.css': 'a{}', 'app.css': `${app}@import './old.css' layer(legacy);\n` };
+    assert.deepEqual(check({ ...files, 'main.tsx': "import './app.css';\n" }, scan(files).count).out, []);
+    assert.match(check({ ...files, 'w/p.tsx': 'import "../old.css";\n' }, {}).out.join(), /页面里引样式表/);
+  });
+  run('a new rule can be written down once; a zero cannot be raised', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ui-debt-'));
+    const git = (...a) =>
+      execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t', ...a], { cwd: tmp, stdio: 'ignore', windowsHide: true });
+    const [log, error] = [console.log, console.error];
+    const put = (name, text) => writeFileSync(join(tmp, name), text);
+    try {
+      mkdirSync(join(tmp, 'src'));
+      put('src/app.css', app);
+      put('src/p.tsx', '<button />\n<input />');
+      put('ui-debt.json', '{"手写按钮":1}');
+      git('init', '-q');
+      git('add', '-A');
+      git('commit', '-qm', 'an older kit');
+      console.log = console.error = () => {};
+      assert.equal(gate(tmp), 1);
+      assert.equal(gate(tmp, ['--init']), 0);
+      assert.equal(gate(tmp), 0);
+      git('add', '-A');
+      git('commit', '-qm', 'every rule named');
+      const debt = JSON.parse(readFileSync(join(tmp, 'ui-debt.json'), 'utf8'));
+      assert.equal(debt.手写输入框, 1);
+      assert.equal(debt.手写表格, 0);
+      put('src/q.tsx', '<table />');
+      put('ui-debt.json', JSON.stringify({ ...debt, 手写表格: 1 }));
+      assert.equal(gate(tmp), 1);
+    } finally {
+      [console.log, console.error] = [log, error];
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+  run('the theme sets its lengths in px', () => {
+    const theme = readFileSync(new URL('../../ui/theme.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.doesNotMatch(theme, /\drem\b/);
+    for (const [name, px] of Object.entries({ sm: 640, md: 768, lg: 1024, xl: 1280, '2xl': 1536 }))
+      assert.match(theme, new RegExp(`--breakpoint-${name}: ${px}px;`));
   });
   return { ok, lines };
 }

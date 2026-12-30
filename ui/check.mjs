@@ -96,6 +96,13 @@ export const RULES = [
     re: new RegExp(`(?<![\\w-])(?:${SHARED.join('|')})\\s*:`, 'g'),
     fix: '公用的值到 fleet-design 的 ui/theme.css 改',
   },
+  {
+    name: '页面里引样式表',
+    on: isCode,
+    re: /^[ \t]*import\s+(?:[\w*{},\s]+\sfrom\s+)?["']\.{1,2}\/[^"'\n]+\.css["']/gm,
+    keep: (f, hit, entries) => !entries.has(posix.join(posix.dirname(f), hit.match(/["']([^"']+)["']/)[1])),
+    fix: '样式表只从样式入口引（layer(legacy)），页面里直接引会盖过公用组件',
+  },
   { name: '旧样式字节', on: (f, entry) => isCss(f) && !entry, bytes: true, fix: '新版式直接写 Tailwind 类，别往旧样式表里加' },
 ];
 
@@ -121,13 +128,15 @@ export function scan(files) {
       if (rule.bytes) n += s.length;
       else if (rule.file) found.push(f);
       else
-        for (const m of strip(s).matchAll(rule.re))
+        for (const m of strip(s).matchAll(rule.re)) {
+          if (rule.keep && !rule.keep(f, m[0], entries)) continue;
           found.push(
             `${f}:${s.slice(0, m.index).split('\n').length} 「${s
               .slice(m.index, m.index + m[0].length)
               .split('\n')[0]
               .slice(0, 40)}」`,
           );
+        }
     }
     hits[rule.name] = found;
     count[rule.name] = rule.bytes ? n : found.length;
@@ -159,6 +168,10 @@ export const read = (src) =>
       .map((f) => [f, readFileSync(join(src, f), 'utf8').replaceAll('\r\n', '\n')]),
   );
 
+/** Every rule by name, zeros included. */
+const record = (file, count) =>
+  writeFileSync(file, `${JSON.stringify(Object.fromEntries(RULES.map((r) => [r.name, count[r.name] ?? 0])), null, 1)}\n`);
+
 export function run(root = process.cwd(), argv = []) {
   const at = argv.indexOf('--src');
   const src = resolve(root, at >= 0 ? argv[at + 1] : 'src');
@@ -173,10 +186,12 @@ export function run(root = process.cwd(), argv = []) {
   };
   const files = read(src);
   if (argv.includes('--init')) {
-    if (existsSync(file)) throw new Error('ui-debt.json 已经有了：旧账只记一次');
+    const had = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
+    const fresh = RULES.filter((r) => !(r.name in had));
+    if (!fresh.length) throw new Error('ui-debt.json 已经有了：旧账只记一次');
     const { count } = scan(files);
-    writeFileSync(file, `${JSON.stringify(Object.fromEntries(Object.entries(count).filter(([, n]) => n)), null, 1)}\n`);
-    console.log('界面检查：旧账记进了 ui-debt.json');
+    record(file, { ...count, ...had });
+    console.log(`界面检查：记进了 ui-debt.json：${fresh.map((r) => `${r.name} ${count[r.name]}`).join('，')}`);
     return 0;
   }
   const debt = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
@@ -193,7 +208,8 @@ export function run(root = process.cwd(), argv = []) {
   if (process.env.CI && shallow && Object.keys(debt).length) out.push('读不到上一笔提交的旧账：CI 检出时写 fetch-depth: 2');
   if (old.length)
     for (const [k, n] of Object.entries(debt)) {
-      const was = Math.min(...old.map((o) => o[k] ?? 0));
+      // A rule no older record has heard of is new: what was already there may be written down once.
+      const was = Math.min(...old.filter((o) => k in o).map((o) => o[k]));
       if (n > was) out.push(`ui-debt.json 的「${k}」从 ${was} 改成了 ${n}：只许减`);
     }
   else if (Object.keys(debt).length) console.log('界面检查：读不到以前的旧账，这次没比「数有没有被改大」');
@@ -202,9 +218,12 @@ export function run(root = process.cwd(), argv = []) {
     return 1;
   }
   const less = Object.entries(debt).filter(([k, n]) => (count[k] ?? 0) < n);
-  if (less.length && !process.env.CI) {
-    writeFileSync(file, `${JSON.stringify(Object.fromEntries(Object.entries(count).filter(([, n]) => n)), null, 1)}\n`);
-    console.log(`界面检查：旧账减了，ui-debt.json 已跟着改小，一起提交：${less.map(([k, n]) => `${k} ${n}→${count[k] ?? 0}`).join('，')}`);
+  const unnamed = existsSync(file) && RULES.some((r) => !(r.name in debt));
+  if ((less.length || unnamed) && !process.env.CI) {
+    record(file, count);
+    console.log(
+      `界面检查：ui-debt.json 已跟着改了，一起提交：${less.map(([k, n]) => `${k} ${n}→${count[k] ?? 0}`).join('，') || '补上新规则'}`,
+    );
   } else
     console.log(
       `界面检查过了${
