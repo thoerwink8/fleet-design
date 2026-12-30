@@ -6,10 +6,12 @@ import { root } from './tokens.mjs';
 
 const tsc = path.join(root, 'node_modules', 'typescript', 'bin', 'tsc');
 
-// Compiles react/ into outDir (ESM + .d.ts), one file per source file, through tsconfig.build.json.
-export function buildReact(outDir = path.join(root, 'dist', 'react')) {
+// Each source folder and the tsconfig that compiles it into dist/<name> (ESM + .d.ts, one file per source file).
+export const TARGETS = { react: 'tsconfig.build.json', ui: 'tsconfig.ui.json' };
+
+export function buildReact(name = 'react', outDir = path.join(root, 'dist', name)) {
   fs.rmSync(outDir, { recursive: true, force: true });
-  execFileSync(process.execPath, [tsc, '-p', path.join(root, 'tsconfig.build.json'), '--outDir', outDir], { cwd: root, stdio: 'pipe' });
+  execFileSync(process.execPath, [tsc, '-p', path.join(root, TARGETS[name]), '--outDir', outDir], { cwd: root, stdio: 'pipe' });
   return outDir;
 }
 
@@ -27,18 +29,18 @@ export function readTree(dir) {
   return out;
 }
 
-// Builds into a temporary directory and compares it with the committed dist/react.
-export function compareReactDist() {
+// Builds into a temporary directory and compares it with the committed dist/<name>.
+export function compareReactDist(name = 'react') {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fleet-react-'));
   try {
-    const fresh = readTree(buildReact(tmp));
-    const committed = readTree(path.join(root, 'dist', 'react'));
+    const fresh = readTree(buildReact(name, tmp));
+    const committed = readTree(path.join(root, 'dist', name));
     const names = new Set([...Object.keys(fresh), ...Object.keys(committed)]);
     const problems = [];
     for (const n of [...names].sort()) {
-      if (!(n in committed)) problems.push(`dist/react/${n}: missing`);
-      else if (!(n in fresh)) problems.push(`dist/react/${n}: not produced by the build any more`);
-      else if (fresh[n] !== committed[n]) problems.push(`dist/react/${n}: stale`);
+      if (!(n in committed)) problems.push(`dist/${name}/${n}: missing`);
+      else if (!(n in fresh)) problems.push(`dist/${name}/${n}: not produced by the build any more`);
+      else if (fresh[n] !== committed[n]) problems.push(`dist/${name}/${n}: stale`);
     }
     return { files: Object.keys(fresh).length, problems };
   } finally {

@@ -17,6 +17,15 @@ Rules for anyone changing this repository. Each rule says what we do and why. `p
 | `previews/react/` | One React preview page per component and `pages.json` (subtitle, static card, element pairs to compare).                                                                                                            |
 | `test/react/`     | Playwright interaction tests (`pnpm test:react`, config in `playwright.config.ts`).                                                                                                                                 |
 
+## ui/: the Tailwind component kit
+
+`ui/*.tsx` (built to `dist/ui/`) and `ui/theme.css` are what consuming projects use. The sections below about `tokens/`, `styles/` and `react/` describe the earlier `.fa-*` system.
+
+- Colours, type sizes, radius and shadows are defined only in `ui/theme.css`; components use Tailwind classes that read them.
+- A consuming project installs this package at a tag and keeps no copy. A missing variant is added here, not styled in the project.
+- Anything read from somewhere has a `Wait` shape; a new kind of page adds a shape in `ui/state.tsx`. A skeleton may pulse, and stops under reduced motion.
+- After a change run `pnpm build` and commit `dist/`.
+
 ## Tokens are the single source of truth / 变量是唯一真相
 
 - Change values only in `tokens/*.json`, then `pnpm build`. `dist/tokens.css` and `dist/tokens.json` are generated; editing them is overwritten and fails `dist is current`.

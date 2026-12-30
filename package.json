@@ -1,6 +1,6 @@
 {
   "name": "@fleet/design",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": false,
   "description": "Shared design tokens and component styles",
   "license": "MIT",
@@ -29,12 +29,18 @@
       "types": "./dist/react/*.d.ts",
       "default": "./dist/react/*.js"
     },
+    "./ui/theme.css": "./ui/theme.css",
+    "./ui/*": {
+      "types": "./dist/ui/*.d.ts",
+      "default": "./dist/ui/*.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
     "styles",
     "tailwind",
+    "ui/theme.css",
     "NOTICE"
   ],
   "scripts": {
@@ -55,8 +61,10 @@
   },
   "peerDependencies": {
     "@base-ui/react": "^1.9.0",
+    "lucide-react": ">=0.468.0",
     "react": "^18.2.0 || ^19.0.0",
-    "react-dom": "^18.2.0 || ^19.0.0"
+    "react-dom": "^18.2.0 || ^19.0.0",
+    "tailwindcss": "^4.3.0"
   },
   "peerDependenciesMeta": {
     "@base-ui/react": {
@@ -66,6 +74,12 @@
       "optional": true
     },
     "react-dom": {
+      "optional": true
+    },
+    "lucide-react": {
+      "optional": true
+    },
+    "tailwindcss": {
       "optional": true
     }
   },
@@ -81,12 +95,18 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwindcss": "4.3.5",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "lucide-react": "0.468.0"
   },
   "keywords": [
     "design-tokens",
     "css",
     "tailwind",
     "design-system"
-  ]
+  ],
+  "dependencies": {
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.7.3"
+  }
 }

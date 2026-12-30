@@ -14,5 +14,5 @@
     "noEmit": true,
     "types": []
   },
-  "include": ["react", "previews/react", "test/react"]
+  "include": ["react", "ui", "previews/react", "test/react"]
 }
