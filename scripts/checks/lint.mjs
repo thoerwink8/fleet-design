@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { root } from '../lib/tokens.mjs';
+import { root } from '../lib/ui-build.mjs';
 
 export default async function lint() {
   const bin = createRequire(import.meta.url).resolve('@biomejs/biome/bin/biome');

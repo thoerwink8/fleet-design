@@ -2,7 +2,7 @@
   "name": "@fleet/design",
   "version": "0.7.1",
   "private": false,
-  "description": "Shared design tokens and component styles",
+  "description": "Shared Tailwind component kit and interface check",
   "license": "MIT",
   "type": "module",
   "repository": {
@@ -16,22 +16,6 @@
     "**/*.css"
   ],
   "exports": {
-    "./tokens.css": "./dist/tokens.css",
-    "./tokens.json": "./dist/tokens.json",
-    "./styles.css": "./dist/styles.css",
-    "./reset.css": "./dist/reset.css",
-    "./styles/*": "./styles/*",
-    "./tailwind": "./tailwind/theme.css",
-    "./tailwind/extend": "./tailwind/extend.css",
-    "./react": {
-      "types": "./dist/react/index.d.ts",
-      "default": "./dist/react/index.js"
-    },
-    "./react/internal": null,
-    "./react/*": {
-      "types": "./dist/react/*.d.ts",
-      "default": "./dist/react/*.js"
-    },
     "./ui/theme.css": "./ui/theme.css",
     "./ui/vite": {
       "types": "./ui/vite.d.mts",
@@ -44,9 +28,7 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist",
-    "styles",
-    "tailwind",
+    "dist/ui",
     "ui/theme.css",
     "ui/check.mjs",
     "ui/vite.mjs",
@@ -55,13 +37,8 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "site": "node scripts/site.mjs",
-    "dev": "node scripts/dev.mjs",
-    "stop": "node scripts/stop.mjs",
     "check": "node scripts/check.mjs",
     "format": "biome format --write .",
-    "baseline": "node scripts/baseline.mjs",
-    "test:react": "playwright test",
     "typecheck": "tsc -p tsconfig.json",
     "smoke": "node scripts/smoke.mjs"
   },
@@ -96,21 +73,19 @@
   "devDependencies": {
     "@base-ui/react": "1.9.0",
     "@biomejs/biome": "2.6.8",
-    "@playwright/test": "1.64.1",
+    "@tailwindcss/vite": "4.3.5",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "esbuild": "0.28.2",
-    "playwright": "1.64.1",
-    "postcss": "8.5.33",
+    "@vitejs/plugin-react": "6.4.0",
+    "lucide-react": "0.468.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
-    "lucide-react": "0.468.0"
+    "vite": "8.4.6"
   },
   "keywords": [
-    "design-tokens",
-    "css",
+    "react",
     "tailwind",
     "design-system"
   ],
