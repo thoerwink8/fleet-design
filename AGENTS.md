@@ -24,7 +24,7 @@ Rules for anyone changing this repository. Each rule says what we do and why. `p
 - Projects depend on the package name, the `ui/` paths and the `fleet-ui-check` command, and their own gates look for them. Renaming any of these means changing the consumers in the same go.
 - Colours, type sizes, radius, lengths and shadows are defined only in `ui/theme.css`; components use Tailwind classes that read them. Lengths are px.
 - A consuming project installs this package at a tag and keeps no copy. A missing variant or control is added here, not styled in the project.
-- `ui/check.mjs` (`fleet-ui-check`) is the only interface check: a project runs it in its build. A new way of leaving the kit gets a rule there, with a case in `scripts/checks/ui-check.mjs`.
+- `ui/check.mjs` (`fleet-ui-check`) is the only interface check: a project runs it inside its build through `ui/vite.mjs`. A new way of leaving the kit gets a rule there, with a case in `scripts/checks/ui-check.mjs`.
 - Anything read from somewhere has a `Wait` shape; a new kind of page adds a shape in `ui/state.tsx`. A skeleton may pulse, and stops under reduced motion.
 - After a change run `pnpm build` and commit `dist/`, and raise the version: consumers install by tag.
 

@@ -3,7 +3,9 @@
  * fleet-ui-check: the one check that keeps a project on this kit. Put it in front of the project's build, so a page
  * that hand-writes a control cannot ship.
  *
- *   "build": "fleet-ui-check && vite build"
+ *   import fleetUi from '@fleet/design/ui/vite';   // vite.config: plugins: [..., fleetUi()]
+ *
+ * As a Vite plugin it runs inside every build, however the build is started. `fleet-ui-check` runs it by hand.
  *
  * Every rule is a count. What a project had before it took the kit is recorded in `ui-debt.json` beside its
  * package.json (`fleet-ui-check --init`); a number may only go down. A project without that file is allowed nothing.
@@ -83,6 +85,12 @@ export const RULES = [
     fix: '用 var(--text-…)、var(--radius…)',
   },
   {
+    name: '用 rem 的长度',
+    on: (f) => isCss(f) || isCode(f),
+    re: /(?<![\w.])\d*\.?\d+rem\b/g,
+    fix: '写 px 或间距类：浏览器默认字号调小时 rem 会跟着缩',
+  },
+  {
     name: '改写公用的颜色字号',
     on: isCss,
     re: new RegExp(`(?<![\\w-])(?:${SHARED.join('|')})\\s*:`, 'g'),
@@ -151,8 +159,7 @@ export const read = (src) =>
       .map((f) => [f, readFileSync(join(src, f), 'utf8').replaceAll('\r\n', '\n')]),
   );
 
-function main(argv) {
-  const root = process.cwd();
+export function run(root = process.cwd(), argv = []) {
   const at = argv.indexOf('--src');
   const src = resolve(root, at >= 0 ? argv[at + 1] : 'src');
   if (!existsSync(src)) throw new Error(`没有这个源码目录：${src}`);
@@ -212,7 +219,7 @@ function main(argv) {
 // The bin is run through a link in node_modules/.bin, so compare the real paths.
 if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   try {
-    process.exit(main(process.argv.slice(2)));
+    process.exit(run(process.cwd(), process.argv.slice(2)));
   } catch (e) {
     console.error(`界面检查没跑成：${e.message}`);
     process.exit(1);

@@ -18,11 +18,14 @@ pnpm add github:thoerwink8/fleet-design#v0.6.0 @base-ui/react lucide-react
 @import '@fleet/design/ui/theme.css';
 ```
 
-```json
-{ "scripts": { "build": "fleet-ui-check && vite build" } }
+```ts
+// vite.config.ts: the check runs inside every build, however it is started
+import fleetUi from '@fleet/design/ui/vite';
+
+export default defineConfig({ plugins: [react(), tailwindcss(), fleetUi()] });
 ```
 
-A project that already has pages runs `fleet-ui-check --init` once to record them in `ui-debt.json`; the numbers may only go down.
+A project that already has pages runs `pnpm exec fleet-ui-check --init` once to record them in `ui-debt.json`; the numbers may only go down.
 
 | Import (`@fleet/design/ui/…`) | What it is for                                                                                                                         |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |

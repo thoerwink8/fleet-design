@@ -13,6 +13,7 @@ const CASES = [
   ['a clickable div', { 'p.tsx': '<div onClick={() => go()}>a</div>' }, '拿普通块当按钮'],
   ['a local copy of a control', { 'components/ui/button.tsx': 'export const Button = 1;' }, '项目里的公用控件副本'],
   ['the library underneath used directly', { 'p.tsx': "import { Dialog } from 'radix-ui';" }, '直接用底层库'],
+  ['a rem length', { 'p.tsx': '<i className="w-[8rem]" />' }, '用 rem 的长度'],
   ['a palette class', { 'p.tsx': '<i className="text-red-500" />' }, '类名里写死的颜色字号'],
   ['a colour in a string', { 'p.tsx': "const c = '#ff0000';" }, '代码里写死的颜色'],
   ['a shared value redefined', { 'app.css': `${app}:root { --primary: red; }\n` }, '改写公用的颜色字号'],
