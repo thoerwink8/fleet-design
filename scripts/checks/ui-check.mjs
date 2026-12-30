@@ -15,6 +15,7 @@ const clean = {
 const CASES = [
   ['a page that hand-writes a button', { 'p.tsx': '<button onClick={x}>a</button>' }, '手写按钮'],
   ['a hand-written box', { 'p.tsx': '<input value={v} />' }, '手写输入框'],
+  ['a bare picture', { 'p.tsx': '<img src={u} />' }, '手写图片和视频'],
   ['a clickable div', { 'p.tsx': '<div onClick={() => go()}>a</div>' }, '拿普通块当按钮'],
   ['a local copy of a control', { 'components/ui/button.tsx': 'export const Button = 1;' }, '项目里的公用控件副本'],
   ['the library underneath used directly', { 'p.tsx': "import { Dialog } from 'radix-ui';" }, '直接用底层库'],
