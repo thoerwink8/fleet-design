@@ -1,4 +1,4 @@
-import { Combobox as Base } from '@base-ui/react/combobox';
+import { Autocomplete as Base } from '@base-ui/react/autocomplete';
 import { Check, Search, X } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { cn } from './cn.js';
@@ -109,12 +109,14 @@ export function SearchList({
       inline
       open
       items={flat}
-      filteredItems={flat}
-      inputValue={q}
-      onInputValueChange={type}
-      value={value ?? null}
-      onValueChange={(v) => v !== null && onPick(String(v))}
-      autoHighlight
+      filter={null}
+      value={q}
+      onValueChange={(next, details) => {
+        // choosing a row must not copy its value into the box
+        if (details.reason !== 'item-press') type(next);
+      }}
+      autoHighlight="always"
+      keepHighlight
       loopFocus
     >
       <div data-slot="search-list" className={cn('flex min-h-0 flex-col overflow-hidden', className)}>
@@ -155,7 +157,9 @@ export function SearchList({
                   key={o.value}
                   value={o.value}
                   disabled={o.disabled ?? false}
-                  className="flex min-h-8.5 cursor-pointer items-center gap-2 rounded-lg py-1.5 pr-2.5 pl-2 text-sm leading-normal text-foreground outline-none select-none data-disabled:cursor-not-allowed data-disabled:text-faint data-highlighted:bg-muted data-selected:font-semibold data-selected:text-primary max-md:min-h-11"
+                  onClick={() => onPick(o.value)}
+                  className="flex min-h-8.5 cursor-pointer items-center gap-2 rounded-lg py-1.5 pr-2.5 pl-2 text-sm leading-normal text-foreground outline-none select-none data-disabled:cursor-not-allowed data-disabled:text-faint data-highlighted:bg-muted aria-checked:font-semibold aria-checked:text-primary max-md:min-h-11"
+                  aria-checked={value === undefined ? undefined : o.value === value}
                 >
                   {value !== undefined && <Check size={15} className={cn('flex-none', o.value !== value && 'invisible')} />}
                   <span className="min-w-0 flex-1 truncate">
