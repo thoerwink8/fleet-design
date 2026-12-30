@@ -4,7 +4,7 @@ import { Button } from './button.js';
 import { cn } from './cn.js';
 /** Nothing here yet: say why it is empty and what to press next. */
 export function Empty({ title, desc, action, children, icon, className, }) {
-    return (_jsxs("div", { "data-slot": "empty", className: cn('grid justify-items-center gap-1.5 px-5 py-11 text-center text-sm leading-[1.7] text-muted-foreground [&>:is(a,button)]:mt-2 [&>svg]:text-faint [&_p]:m-0 [&_p]:max-w-110', className), children: [icon ?? _jsx(Inbox, { size: 28, strokeWidth: 1.6 }), _jsx("strong", { className: "text-foreground", children: title }), desc ? _jsx("p", { children: desc }) : null, children, action ? _jsx("div", { className: "mt-2", children: action }) : null] }));
+    return (_jsxs("div", { "data-slot": "empty", className: cn('grid justify-items-center gap-1.5 px-5 py-11 text-center text-sm leading-[1.7] text-muted-foreground [&>:is(a,button)]:mt-2 [&>svg]:text-faint [&_p]:m-0 [&_p]:max-w-110', className), children: [icon ?? _jsx(Inbox, { size: 28, strokeWidth: 1.6 }), _jsx("h3", { className: "m-0 text-sm leading-[1.7] text-foreground", children: title }), desc ? _jsx("p", { children: desc }) : null, children, action ? _jsx("div", { className: "mt-2", children: action }) : null] }));
 }
 /** One grey block standing where content will be. */
 export function Skeleton({ className }) {

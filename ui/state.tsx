@@ -29,7 +29,7 @@ export function Empty({
       )}
     >
       {icon ?? <Inbox size={28} strokeWidth={1.6} />}
-      <strong className="text-foreground">{title}</strong>
+      <h3 className="m-0 text-sm leading-[1.7] text-foreground">{title}</h3>
       {desc ? <p>{desc}</p> : null}
       {children}
       {action ? <div className="mt-2">{action}</div> : null}
