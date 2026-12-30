@@ -1,14 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
-/** Below the `md` breakpoint: panels come up from the bottom instead of in from the side. */
-export function useIsMobile(): boolean {
-  const [on, set] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(max-width: 767px)').matches);
-  useEffect(() => {
-    const q = matchMedia('(max-width: 767px)');
-    const see = () => set(q.matches);
-    see();
-    q.addEventListener('change', see);
-    return () => q.removeEventListener('change', see);
-  }, []);
-  return on;
-}
+// Just under Tailwind's `md` breakpoint: there panels come up from the bottom instead of in from the side.
+const NARROW = '(max-width: 767.98px)';
+
+const subscribe = (changed: () => void) => {
+  const query = window.matchMedia(NARROW);
+  query.addEventListener('change', changed);
+  return () => query.removeEventListener('change', changed);
+};
+
+export const useIsMobile = (): boolean =>
+  useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(NARROW).matches,
+    () => false,
+  );
