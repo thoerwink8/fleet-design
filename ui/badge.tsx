@@ -25,15 +25,10 @@ export const badgeVariants = cva(
   },
 );
 
+export type BadgeProps = ComponentProps<'span'> & VariantProps<typeof badgeVariants> & { dot?: boolean | string };
+
 /** `dot` puts a round mark in front; pass a colour to set it apart from the words. */
-export function Badge({
-  className,
-  variant,
-  size,
-  dot,
-  children,
-  ...props
-}: ComponentProps<'span'> & VariantProps<typeof badgeVariants> & { dot?: boolean | string }) {
+export function Badge({ className, variant, size, dot, children, ...props }: BadgeProps) {
   return (
     <span data-slot="badge" className={cn(badgeVariants({ variant, size }), className)} {...props}>
       {dot ? (

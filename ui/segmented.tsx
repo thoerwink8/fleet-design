@@ -3,6 +3,8 @@ import { RadioGroup } from '@base-ui/react/radio-group';
 import type { ReactNode } from 'react';
 import { cn } from './cn.js';
 
+export type SegmentedOption<V extends string = string> = { value: V; label: ReactNode; disabled?: boolean };
+
 /** One of a few, all visible. Arrow keys move the choice. */
 export function Segmented<V extends string>({
   options,
@@ -13,7 +15,7 @@ export function Segmented<V extends string>({
   className,
   'aria-label': label,
 }: {
-  options: readonly { value: V; label: ReactNode; disabled?: boolean }[];
+  options: readonly SegmentedOption<V>[];
   value: V;
   onValueChange: (value: V) => void;
   disabled?: boolean;

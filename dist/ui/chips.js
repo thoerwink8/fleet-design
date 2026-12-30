@@ -15,9 +15,11 @@ export function ChipLinks({ options, value, className, 'aria-label': label, }) {
 export function Chips({ options, value, onValueChange, disabled, className, 'aria-label': label, }) {
     return (_jsx(RadioGroup, { "data-slot": "chips", "aria-label": label, value: value, disabled: disabled ?? false, onValueChange: (v) => onValueChange(v), className: cn(row, className), children: options.map((o) => (_jsx(Radio.Root, { value: o.value, nativeButton: true, render: _jsx("button", { type: "button" }), className: chip, children: _jsx(Body, { label: o.label, count: o.count }) }, o.value))) }));
 }
+/** The look of a tag, for something that must stay its own element (a link). */
+export const chipClass = ({ pressed, dashed } = {}) => cn('inline-flex h-7 max-w-60 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs whitespace-nowrap transition-colors', pressed ? 'border-primary bg-primary-soft text-primary' : 'border-input bg-card text-foreground-2', dashed && 'border-dashed');
 /** One tag: a filter that stays pressed, or a thing chosen earlier that can be taken away again. */
 export function Chip({ pressed, dashed, dot, onRemove, removeLabel = '移除', tip, className, children, ...props }) {
-    const look = cn('inline-flex h-7 max-w-60 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs whitespace-nowrap transition-colors', pressed ? 'border-primary bg-primary-soft text-primary' : 'border-input bg-card text-foreground-2', dashed && 'border-dashed');
+    const look = chipClass({ ...(pressed === undefined ? {} : { pressed }), ...(dashed === undefined ? {} : { dashed }) });
     const body = (_jsxs(_Fragment, { children: [dot ? _jsx("i", { "aria-hidden": "true", className: "size-2 shrink-0 rounded-full", style: { background: dot } }) : null, _jsx("span", { className: "min-w-0 truncate", children: children })] }));
     if (!onRemove)
         return (_jsx(Tip, { tip: tip, children: _jsx("button", { type: "button", "aria-pressed": pressed, className: cn(look, 'cursor-pointer hover:border-primary', className), ...props, children: body }) }));

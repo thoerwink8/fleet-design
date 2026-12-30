@@ -79,6 +79,14 @@ export function Chips<V extends string>({
   );
 }
 
+/** The look of a tag, for something that must stay its own element (a link). */
+export const chipClass = ({ pressed, dashed }: { pressed?: boolean; dashed?: boolean } = {}) =>
+  cn(
+    'inline-flex h-7 max-w-60 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs whitespace-nowrap transition-colors',
+    pressed ? 'border-primary bg-primary-soft text-primary' : 'border-input bg-card text-foreground-2',
+    dashed && 'border-dashed',
+  );
+
 /** One tag: a filter that stays pressed, or a thing chosen earlier that can be taken away again. */
 export function Chip({
   pressed,
@@ -99,11 +107,7 @@ export function Chip({
   removeLabel?: string;
   tip?: ReactNode;
 }) {
-  const look = cn(
-    'inline-flex h-7 max-w-60 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs whitespace-nowrap transition-colors',
-    pressed ? 'border-primary bg-primary-soft text-primary' : 'border-input bg-card text-foreground-2',
-    dashed && 'border-dashed',
-  );
+  const look = chipClass({ ...(pressed === undefined ? {} : { pressed }), ...(dashed === undefined ? {} : { dashed }) });
   const body = (
     <>
       {dot ? <i aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ background: dot }} /> : null}

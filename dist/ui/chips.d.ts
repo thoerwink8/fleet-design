@@ -24,6 +24,11 @@ export declare function Chips<V extends string>({ options, value, onValueChange,
     className?: string;
     'aria-label': string;
 }): import("react").JSX.Element;
+/** The look of a tag, for something that must stay its own element (a link). */
+export declare const chipClass: ({ pressed, dashed }?: {
+    pressed?: boolean;
+    dashed?: boolean;
+}) => string;
 /** One tag: a filter that stays pressed, or a thing chosen earlier that can be taken away again. */
 export declare function Chip({ pressed, dashed, dot, onRemove, removeLabel, tip, className, children, ...props }: Omit<ComponentProps<'button'>, 'children'> & {
     children: ReactNode;
