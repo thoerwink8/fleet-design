@@ -1,6 +1,6 @@
 {
   "name": "@fleet/design",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": false,
   "description": "Shared design tokens and component styles",
   "license": "MIT",
@@ -8,6 +8,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/thoerwink8/fleet-design.git"
+  },
+  "bin": {
+    "fleet-ui-check": "ui/check.mjs"
   },
   "sideEffects": [
     "**/*.css"
@@ -41,6 +44,7 @@
     "styles",
     "tailwind",
     "ui/theme.css",
+    "ui/check.mjs",
     "NOTICE"
   ],
   "scripts": {

@@ -31,6 +31,14 @@
   --warn-soft: #fff5df;
   --destructive: #b3322a;
   --bad-soft: #fdeceb;
+  --subtle: #f9fafb;
+  --up: #e02b3b;
+  --up-soft: #fde8ea;
+  --down: #067d69;
+  --down-soft: #e0f3ef;
+  --gold: #8a5100;
+  --gold-line: #ff9800;
+  --gold-soft: #fff3e0;
   --night: #12161f;
   --night-2: #232936;
   --radius: 8px;
@@ -69,6 +77,14 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-subtle: var(--subtle);
+  --color-up: var(--up);
+  --color-up-soft: var(--up-soft);
+  --color-down: var(--down);
+  --color-down-soft: var(--down-soft);
+  --color-gold: var(--gold);
+  --color-gold-line: var(--gold-line);
+  --color-gold-soft: var(--gold-soft);
   --color-night: var(--night);
   --color-night-2: var(--night-2);
   --radius-sm: 4px;
@@ -80,10 +96,34 @@
   --shadow-sm: var(--shadow-1);
   --shadow-md: var(--shadow-2);
   --shadow-lg: var(--shadow-3);
-  --font-sans: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-sans: "Inter Variable", Inter, "Noto Sans SC Variable", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
 }
 
-/* Six type sizes. */
+/* Lengths are px. A browser set to a 12px default font (the owner's is) shrinks every rem to three quarters while
+ * the type stays put, so controls come out squashed and breakpoints fire early. */
+@theme {
+  --spacing: 4px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+  --container-3xs: 256px;
+  --container-2xs: 288px;
+  --container-xs: 320px;
+  --container-sm: 384px;
+  --container-md: 448px;
+  --container-lg: 512px;
+  --container-xl: 576px;
+  --container-2xl: 672px;
+  --container-3xl: 768px;
+  --container-4xl: 896px;
+  --container-5xl: 1024px;
+  --container-6xl: 1152px;
+  --container-7xl: 1280px;
+}
+
+/* Type sizes. */
 @theme {
   --text-xs: 12px;
   --text-xs--line-height: 1.5;
@@ -97,6 +137,8 @@
   --text-xl--line-height: 1.4;
   --text-2xl: 24px;
   --text-2xl--line-height: 1.35;
+  --text-3xl: 36px;
+  --text-3xl--line-height: 1.25;
   --animate-fade-in: ui-fade-in 0.12s;
   @keyframes ui-fade-in {
     from {
@@ -250,6 +292,11 @@
     background-color: var(--primary);
     border-color: var(--primary);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7.4 5.8 10 11 4.4'/%3E%3C/svg%3E");
+  }
+  input[type="checkbox"]:indeterminate {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3.5 7h7'/%3E%3C/svg%3E");
   }
   input[type="radio"]:checked {
     border: 5.5px solid var(--primary);

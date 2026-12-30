@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 /** A filter strip whose choice changes the address: looks like Chips, is made of links. */
 export declare function ChipLinks({ options, value, className, 'aria-label': label, }: {
     options: readonly {
@@ -23,4 +23,14 @@ export declare function Chips<V extends string>({ options, value, onValueChange,
     disabled?: boolean;
     className?: string;
     'aria-label': string;
+}): import("react").JSX.Element;
+/** One tag: a filter that stays pressed, or a thing chosen earlier that can be taken away again. */
+export declare function Chip({ pressed, dashed, dot, onRemove, removeLabel, tip, className, children, ...props }: Omit<ComponentProps<'button'>, 'children'> & {
+    children: ReactNode;
+    pressed?: boolean;
+    dashed?: boolean;
+    dot?: string;
+    onRemove?: () => void;
+    removeLabel?: string;
+    tip?: ReactNode;
 }): import("react").JSX.Element;

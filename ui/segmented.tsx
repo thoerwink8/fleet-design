@@ -9,6 +9,7 @@ export function Segmented<V extends string>({
   value,
   onValueChange,
   disabled,
+  size = 'default',
   className,
   'aria-label': label,
 }: {
@@ -16,6 +17,7 @@ export function Segmented<V extends string>({
   value: V;
   onValueChange: (value: V) => void;
   disabled?: boolean;
+  size?: 'default' | 'sm';
   className?: string;
   'aria-label': string;
 }) {
@@ -38,7 +40,10 @@ export function Segmented<V extends string>({
           disabled={o.disabled ?? false}
           nativeButton
           render={<button type="button" />}
-          className="inline-flex h-8 shrink-0 items-center gap-1 rounded-md px-3 text-caption font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-45 data-checked:bg-card data-checked:text-foreground data-checked:shadow-xs"
+          className={cn(
+            'inline-flex shrink-0 items-center gap-1 rounded-md border-0 bg-transparent font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-45 data-checked:bg-card data-checked:text-foreground data-checked:shadow-xs',
+            size === 'sm' ? 'h-7 px-2.5 text-xs' : 'h-8 px-3 text-caption',
+          )}
         >
           {o.label}
         </Radio.Root>

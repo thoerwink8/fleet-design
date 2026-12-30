@@ -14,6 +14,7 @@ const CHECKS = [
   ['density spec (browser)', './checks/density.mjs'],
   ['preview pages load every resource (browser)', './checks/requests.mjs'],
   ['React components render like the static cards (browser)', './checks/react-render.mjs'],
+  ['fleet-ui-check catches a project leaving the kit', './checks/ui-check.mjs'],
   ['public-repo hygiene', './checks/hygiene.mjs'],
   ['format and lint (biome)', './checks/lint.mjs'],
 ];

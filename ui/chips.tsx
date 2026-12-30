@@ -1,7 +1,9 @@
 import { Radio } from '@base-ui/react/radio';
 import { RadioGroup } from '@base-ui/react/radio-group';
-import type { ReactNode } from 'react';
+import { X } from 'lucide-react';
+import type { ComponentProps, ReactNode } from 'react';
 import { cn } from './cn.js';
+import { Tip } from './tooltip.js';
 
 const chip =
   'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-input bg-card px-3 text-caption font-medium whitespace-nowrap text-foreground-2 transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/30 disabled:opacity-45 data-checked:border-primary data-checked:bg-primary-soft data-checked:text-primary';
@@ -74,5 +76,68 @@ export function Chips<V extends string>({
         </Radio.Root>
       ))}
     </RadioGroup>
+  );
+}
+
+/** One tag: a filter that stays pressed, or a thing chosen earlier that can be taken away again. */
+export function Chip({
+  pressed,
+  dashed,
+  dot,
+  onRemove,
+  removeLabel = '移除',
+  tip,
+  className,
+  children,
+  ...props
+}: Omit<ComponentProps<'button'>, 'children'> & {
+  children: ReactNode;
+  pressed?: boolean;
+  dashed?: boolean;
+  dot?: string;
+  onRemove?: () => void;
+  removeLabel?: string;
+  tip?: ReactNode;
+}) {
+  const look = cn(
+    'inline-flex h-7 max-w-60 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs whitespace-nowrap transition-colors',
+    pressed ? 'border-primary bg-primary-soft text-primary' : 'border-input bg-card text-foreground-2',
+    dashed && 'border-dashed',
+  );
+  const body = (
+    <>
+      {dot ? <i aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ background: dot }} /> : null}
+      <span className="min-w-0 truncate">{children}</span>
+    </>
+  );
+  if (!onRemove)
+    return (
+      <Tip tip={tip}>
+        <button type="button" aria-pressed={pressed} className={cn(look, 'cursor-pointer hover:border-primary', className)} {...props}>
+          {body}
+        </button>
+      </Tip>
+    );
+  return (
+    <span className={cn(look, 'pr-1', className)}>
+      <Tip tip={tip}>
+        <button
+          type="button"
+          aria-pressed={pressed}
+          className="inline-flex min-w-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 text-inherit hover:text-primary"
+          {...props}
+        >
+          {body}
+        </button>
+      </Tip>
+      <button
+        type="button"
+        aria-label={removeLabel}
+        onClick={onRemove}
+        className="grid size-5 shrink-0 cursor-pointer place-items-center rounded-sm border-0 bg-transparent p-0 text-muted-foreground hover:bg-muted hover:text-foreground"
+      >
+        <X className="size-3" />
+      </button>
+    </span>
   );
 }
