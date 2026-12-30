@@ -97,6 +97,12 @@ export const RULES = [
     fix: '公用的值到 fleet-design 的 ui/theme.css 改',
   },
   {
+    name: '手写图片和视频',
+    on: isPage,
+    re: /<(?:img|video)\b/g,
+    fix: '用 Img、Video（@fleet/design/ui/image）：读着的时候有占位，读不到有提示',
+  },
+  {
     name: '页面里引样式表',
     on: isCode,
     re: /^[ \t]*import\s+(?:[\w*{},\s]+\sfrom\s+)?["']\.{1,2}\/[^"'\n]+\.css["']/gm,
