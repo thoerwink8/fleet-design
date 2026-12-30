@@ -4,6 +4,11 @@ import { cn } from './cn.js';
 
 export const Popover = Base.Root;
 
+/** One popover for many triggers: make a handle, give it to `Popover` and to each `PopoverTrigger` with its `payload`. */
+export const createPopoverHandle = Base.createHandle;
+
+export const PopoverTitle = Base.Title;
+
 /** The thing that opens it. Use `render` to make another control the trigger: `<PopoverTrigger render={<Button />}>`. */
 export const PopoverTrigger = Base.Trigger;
 
@@ -15,6 +20,7 @@ export function PopoverContent({
   sideOffset = 6,
   collisionPadding = 12,
   anchor,
+  bare = false,
   className,
   children,
   ...props
@@ -25,6 +31,8 @@ export function PopoverContent({
   collisionPadding?: ComponentProps<typeof Base.Positioner>['collisionPadding'];
   /** Hang from something other than the trigger: an element or a ref to it. */
   anchor?: ComponentProps<typeof Base.Positioner>['anchor'];
+  /** No look of its own: `className` is the whole look. */
+  bare?: boolean;
   className?: string;
   children?: ReactNode;
 }) {
@@ -41,7 +49,8 @@ export function PopoverContent({
         <Base.Popup
           data-slot="popover"
           className={cn(
-            'w-72 max-w-(--available-width) origin-(--transform-origin) rounded-xl border border-border bg-popover p-4 text-popover-foreground shadow-lg outline-none transition-[opacity,transform] duration-100 data-ending-style:scale-97 data-ending-style:opacity-0 data-starting-style:scale-97 data-starting-style:opacity-0',
+            !bare &&
+              'w-72 max-w-(--available-width) origin-(--transform-origin) rounded-xl border border-border bg-popover p-4 text-popover-foreground shadow-lg outline-none transition-[opacity,transform] duration-100 data-ending-style:scale-97 data-ending-style:opacity-0 data-starting-style:scale-97 data-starting-style:opacity-0',
             className,
           )}
           {...props}

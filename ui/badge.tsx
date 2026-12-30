@@ -27,10 +27,23 @@ export const badgeVariants = cva(
 
 export type BadgeProps = ComponentProps<'span'> & VariantProps<typeof badgeVariants> & { dot?: boolean | string };
 
-/** `dot` puts a round mark in front; pass a colour to set it apart from the words. */
+/**
+ * `dot` puts a round mark in front; pass a colour to set it apart from the words. With `onClick` it is a button,
+ * for a tag that opens something.
+ */
 export function Badge({ className, variant, size, dot, children, ...props }: BadgeProps) {
+  const Root = (props.onClick ? 'button' : 'span') as 'span';
   return (
-    <span data-slot="badge" className={cn(badgeVariants({ variant, size }), className)} {...props}>
+    <Root
+      data-slot="badge"
+      className={cn(
+        badgeVariants({ variant, size }),
+        props.onClick && 'cursor-pointer outline-none hover:brightness-95 focus-visible:ring-3 focus-visible:ring-ring/30',
+        className,
+      )}
+      {...(props.onClick ? { type: 'button' } : {})}
+      {...props}
+    >
       {dot ? (
         <span
           aria-hidden="true"
@@ -39,6 +52,6 @@ export function Badge({ className, variant, size, dot, children, ...props }: Bad
         />
       ) : null}
       {children}
-    </span>
+    </Root>
   );
 }

@@ -79,6 +79,8 @@ test('closing leaves no screen-reader-accessible listbox node', async ({ page })
 
   await page.keyboard.press('ArrowDown');
   await expect(page.getByRole('listbox')).toBeVisible();
+  // the list takes focus a moment after it shows; a key pressed before that goes nowhere
+  await expect(page.getByRole('option', { selected: true })).toBeFocused();
   await page.keyboard.press('ArrowUp');
   await page.keyboard.press('Enter');
   await expect(trigger).toHaveText(/标准/);

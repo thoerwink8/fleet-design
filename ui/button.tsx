@@ -4,7 +4,12 @@ import { LoaderCircle } from 'lucide-react';
 import type { ComponentProps, ReactElement, Ref } from 'react';
 import { cn } from './cn.js';
 
-/** `default` once per page, `outline` for ordinary actions, `text` inside a line, `ghost` around an icon. */
+/** `default` once per page, `outline` for ordinary actions, `text` inside a line, `ghost` around an icon,
+ *
+ * `bare` has no look at all, for something the page lays out itself: a whole list or table row, a tab, or a hot
+ * spot placed over a picture (`className="absolute …"`, wrapped in `Tip` when it needs a tip).
+ * `card` is a tile that can be chosen: give it `aria-pressed` (or `role` with `aria-checked`).
+ * `term` is a word inside a sentence that opens its explanation, for example as a `PopoverTrigger`. */
 export const buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-1.5 border border-transparent font-medium whitespace-nowrap no-underline transition-colors outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
@@ -17,6 +22,9 @@ export const buttonVariants = cva(
         destructive: 'bg-destructive text-white hover:bg-destructive/90',
         danger: 'border-destructive/30 bg-card text-destructive hover:bg-bad-soft',
         text: 'text-primary hover:underline underline-offset-4',
+        bare: '',
+        card: 'flex-col items-start justify-start gap-1 rounded-xl border-border bg-card p-4 text-left text-sm font-normal whitespace-normal text-foreground hover:bg-muted aria-checked:border-primary aria-checked:bg-primary-soft aria-pressed:border-primary aria-pressed:bg-primary-soft',
+        term: 'inline cursor-help rounded-sm border-0 p-0 font-normal whitespace-normal underline decoration-muted-foreground decoration-dashed underline-offset-4 hover:decoration-primary',
       },
       size: {
         default: 'h-9 rounded-lg px-3.5 text-sm',
@@ -34,8 +42,13 @@ export const buttonVariants = cva(
 
 export type ButtonLook = VariantProps<typeof buttonVariants>;
 
-// A text button sits flush with the words around it.
-const look = ({ variant, size }: ButtonLook) => buttonVariants({ variant, size: size ?? (variant === 'text' ? 'inline' : 'default') });
+// A text button sits flush with the words around it. A bare one gets no class at all, not even the shared ones:
+// any of them would override the page's own layout.
+const look = ({ variant, size }: ButtonLook) => (variant === 'bare' ? '' : cn(buttonVariants({ variant, size: size ?? sizeFor(variant) })));
+
+// `card` and `term` take their size from what they hold.
+const sizeFor = (variant: ButtonLook['variant']) =>
+  variant === 'text' ? 'inline' : variant === 'card' || variant === 'term' ? null : 'default';
 
 export function Button({
   className,
