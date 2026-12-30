@@ -3,7 +3,12 @@ import { Button as Base } from '@base-ui/react/button';
 import { cva } from 'class-variance-authority';
 import { LoaderCircle } from 'lucide-react';
 import { cn } from './cn.js';
-/** `default` once per page, `outline` for ordinary actions, `text` inside a line, `ghost` around an icon. */
+/** `default` once per page, `outline` for ordinary actions, `text` inside a line, `ghost` around an icon,
+ *
+ * `bare` has no look at all, for something the page lays out itself: a whole list or table row, a tab, or a hot
+ * spot placed over a picture (`className="absolute …"`, wrapped in `Tip` when it needs a tip).
+ * `card` is a tile that can be chosen: give it `aria-pressed` (or `role` with `aria-checked`).
+ * `term` is a word inside a sentence that opens its explanation, for example as a `PopoverTrigger`. */
 export const buttonVariants = cva("inline-flex shrink-0 items-center justify-center gap-1.5 border border-transparent font-medium whitespace-nowrap no-underline transition-colors outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4", {
     variants: {
         variant: {
@@ -14,6 +19,9 @@ export const buttonVariants = cva("inline-flex shrink-0 items-center justify-cen
             destructive: 'bg-destructive text-white hover:bg-destructive/90',
             danger: 'border-destructive/30 bg-card text-destructive hover:bg-bad-soft',
             text: 'text-primary hover:underline underline-offset-4',
+            bare: '',
+            card: 'flex-col items-start justify-start gap-1 rounded-xl border-border bg-card p-4 text-left text-sm font-normal whitespace-normal text-foreground hover:bg-muted aria-checked:border-primary aria-checked:bg-primary-soft aria-pressed:border-primary aria-pressed:bg-primary-soft',
+            term: 'inline cursor-help rounded-sm border-0 p-0 font-normal whitespace-normal underline decoration-muted-foreground decoration-dashed underline-offset-4 hover:decoration-primary',
         },
         size: {
             default: 'h-9 rounded-lg px-3.5 text-sm',
@@ -27,8 +35,11 @@ export const buttonVariants = cva("inline-flex shrink-0 items-center justify-cen
     },
     defaultVariants: { variant: 'default', size: 'default' },
 });
-// A text button sits flush with the words around it.
-const look = ({ variant, size }) => buttonVariants({ variant, size: size ?? (variant === 'text' ? 'inline' : 'default') });
+// A text button sits flush with the words around it. A bare one gets no class at all, not even the shared ones:
+// any of them would override the page's own layout.
+const look = ({ variant, size }) => (variant === 'bare' ? '' : cn(buttonVariants({ variant, size: size ?? sizeFor(variant) })));
+// `card` and `term` take their size from what they hold.
+const sizeFor = (variant) => variant === 'text' ? 'inline' : variant === 'card' || variant === 'term' ? null : 'default';
 export function Button({ className, variant, size, loading, disabled, children, ...props }) {
     return (_jsxs(Base, { "data-slot": "button", "data-variant": variant ?? 'default', className: cn(look({ variant, size }), className), disabled: (disabled || loading) ?? false, ...(loading ? { 'aria-busy': true } : {}), ...props, children: [loading ? _jsx(LoaderCircle, { className: "animate-spin", "aria-hidden": "true" }) : null, children] }));
 }

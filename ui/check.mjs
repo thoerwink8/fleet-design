@@ -46,7 +46,12 @@ export const RULES = [
     file: true,
     fix: '删掉项目里的那份，从 @fleet/design/ui 拿；缺样子到 fleet-design 的 ui/ 里加',
   },
-  { name: '手写按钮', on: isPage, re: /<button\b/g, fix: '用 Button、Segmented、Chips、Chip；样子对不上就给组件加一档' },
+  {
+    name: '手写按钮',
+    on: isPage,
+    re: /<button\b/g,
+    fix: '用 Button、Segmented、Chips、Chip；整行整卡和页签用 Button variant="bare"；样子对不上就给组件加一档',
+  },
   { name: '手写输入框', on: isPage, re: /<(?:input|textarea)\b/g, fix: '用 Input、SearchInput、Textarea、Checkbox、Switch' },
   { name: '手写表格', on: isPage, re: /<table\b/g, fix: '用 Table' },
   { name: '手写下拉和播放条', on: isPage, re: /<(?:select|audio)\b/g, fix: '用 Select、Sound' },
