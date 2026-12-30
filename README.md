@@ -4,6 +4,35 @@ Shared design tokens and component styles for three products that use one interf
 
 Version 0.3 ships tokens, component CSS, an optional page reset, two Tailwind v4 entries, React components built on Base UI, and a preview site. Everything it puts into a page is prefixed (`--fa-*` variables, `.fa-*` classes), so it can sit inside a project that already has a design system. Coming from 0.2: [Upgrading from 0.2](#upgrading-from-02). Adding it to an app that already uses Tailwind: [Adding it to an existing Tailwind project](#adding-it-to-an-existing-tailwind-project).
 
+## ui/: the Tailwind component kit
+
+The components new projects use. Tailwind v4 classes on Base UI, tokens in one CSS file, installed as a dependency at a tag so there is no local copy to drift.
+
+```sh
+pnpm add github:thoerwink8/fleet-design#v0.5.0 @base-ui/react lucide-react
+```
+
+```css
+@layer theme,base,components,utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import '@fleet/design/ui/theme.css';
+```
+
+| Import (`@fleet/design/ui/…`) | What it is for                                                                                               |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `button`                      | `Button`, `ButtonLink` (a link that looks like a button)                                                     |
+| `badge`                       | a state tag                                                                                                  |
+| `segmented`, `chips`          | one of a few; a filter strip that wraps (`ChipLinks` when the choice is in the address)                      |
+| `select`                      | a drop-down written with `option` / `optgroup`                                                               |
+| `ask`                         | `await ask('Delete?')`; mount `<AskHost/>` once                                                              |
+| `tips`                        | mount `<Tips/>` once; every `title` attribute becomes a tip                                                  |
+| `sound`                       | audio preview bar                                                                                            |
+| `state`                       | `Load` (read → outline, error, content), `Wait` (the outline, pick the shape), `Empty`, `Failed`, `Skeleton` |
+
+The `.fa-*` classes described below are the earlier system and are not used by `ui/`.
+
 ## Three layers
 
 | Layer             | Variables                                                                                                                                                                                                                                                         | Who uses it                                                                                                                                           |
