@@ -4,6 +4,8 @@ Changes to what consuming projects install. A version is a batch, not a single c
 
 ## Unreleased
 
+## 0.8.0
+
 - `Button variant="bare"`: no look, for a whole row, card or tab. `preview-card`, popover handles for many triggers, and `bare` popup content.
 - `Button variant="card"` (a tile that can be chosen) and `variant="term"` (a word that opens its explanation).
 - `Badge` with `onClick` is a button. `Tabs orientation="vertical"`.
