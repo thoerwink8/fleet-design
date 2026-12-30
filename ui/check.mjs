@@ -188,6 +188,9 @@ export function run(root = process.cwd(), argv = []) {
     .map((r) => r && git('show', `${r}:./ui-debt.json`))
     .filter(Boolean)
     .map((t) => JSON.parse(t));
+  // A depth-1 checkout has nothing older than what is being checked, so a raised record would pass unseen.
+  const shallow = git('rev-parse', '--is-shallow-repository') === 'true' && !git('rev-parse', '--verify', '-q', 'HEAD^');
+  if (process.env.CI && shallow && Object.keys(debt).length) out.push('读不到上一笔提交的旧账：CI 检出时写 fetch-depth: 2');
   if (old.length)
     for (const [k, n] of Object.entries(debt)) {
       const was = Math.min(...old.map((o) => o[k] ?? 0));

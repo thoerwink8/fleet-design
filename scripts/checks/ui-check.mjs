@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
-import { check, scan } from '../../ui/check.mjs';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { check, run as gate, scan } from '../../ui/check.mjs';
 
 const app = "@import 'tailwindcss';\n@import '@fleet/design/ui/theme.css';\n";
 const clean = {
@@ -54,6 +59,36 @@ export default async function uiCheck() {
     const files = { ...clean, 'p.tsx': '<button />' };
     assert.deepEqual(check(files, scan(files).count).out, []);
     assert.match(check({ ...files, 'q.tsx': '<button />' }, scan(files).count).out.join(), /手写按钮 2，只许 1/);
+  });
+  run('CI cannot skip the ratchet with a depth-1 checkout', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'ui-check-'));
+    const git = (cwd, ...a) =>
+      execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t', ...a], { cwd, stdio: 'ignore', windowsHide: true });
+    const ci = process.env.CI;
+    const [log, error] = [console.log, console.error];
+    try {
+      const full = join(tmp, 'full');
+      mkdirSync(join(full, 'src'), { recursive: true });
+      writeFileSync(join(full, 'src', 'app.css'), app);
+      writeFileSync(join(full, 'src', 'p.tsx'), '<button />');
+      writeFileSync(join(full, 'ui-debt.json'), '{"手写按钮":1}');
+      git(full, 'init', '-q');
+      git(full, 'add', '-A');
+      git(full, 'commit', '-qm', 'a');
+      git(full, 'commit', '-qm', 'b', '--allow-empty');
+      const url = pathToFileURL(full).href;
+      git(tmp, 'clone', '-q', '--depth', '1', url, 'one');
+      git(tmp, 'clone', '-q', '--depth', '2', url, 'two');
+      process.env.CI = '1';
+      console.log = console.error = () => {};
+      assert.equal(gate(join(tmp, 'one')), 1);
+      assert.equal(gate(join(tmp, 'two')), 0);
+    } finally {
+      [console.log, console.error] = [log, error];
+      if (ci === undefined) delete process.env.CI;
+      else process.env.CI = ci;
+      rmSync(tmp, { recursive: true, force: true });
+    }
   });
   return { ok, lines };
 }

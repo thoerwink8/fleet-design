@@ -25,7 +25,7 @@ import fleetUi from '@fleet/design/ui/vite';
 export default defineConfig({ plugins: [react(), tailwindcss(), fleetUi()] });
 ```
 
-A project that already has pages runs `pnpm exec fleet-ui-check --init` once to record them in `ui-debt.json`; the numbers may only go down.
+A project that already has pages runs `pnpm exec fleet-ui-check --init` once to record them in `ui-debt.json`; the numbers may only go down. A CI job that builds needs `fetch-depth: 2` on its checkout, so there is an older record to compare with.
 
 | Import (`@fleet/design/ui/…`) | What it is for                                                                                                                         |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
