@@ -37,9 +37,9 @@ export function Empty({
   );
 }
 
-/** One grey block standing where content will be. */
+/** One block standing where content will be; its look is in theme.css, shared with pictures on the way. */
 export function Skeleton({ className }: { className?: string }) {
-  return <i data-slot="skeleton" aria-hidden="true" className={cn('block rounded-md bg-muted motion-safe:animate-pulse', className)} />;
+  return <i data-slot="skeleton" aria-hidden="true" className={cn('block rounded-md', className)} />;
 }
 
 /**

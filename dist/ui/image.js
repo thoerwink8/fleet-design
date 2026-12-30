@@ -3,16 +3,22 @@ import { useEffect, useRef, useState } from 'react';
 /** What one address has come to; a new address starts over. */
 function useLoad(src) {
     const [seen, setSeen] = useState();
+    const asked = useRef(undefined);
+    if (src && asked.current?.src !== src)
+        asked.current = { src, at: performance.now() };
     const state = !src || seen?.src !== src ? 'loading' : seen.ok ? 'done' : 'failed';
     return {
         state,
+        /** Someone watched it being empty. One already in the cache just shows, with no entrance. */
+        late: state === 'done' && seen?.late === true,
         settle: (ok) => {
             if (src)
-                setSeen({ src, ok });
+                setSeen({ src, ok, late: performance.now() - (asked.current?.at ?? 0) > SEEN_MS });
         },
     };
 }
 const LOST = '没读到';
+const SEEN_MS = 150;
 /** One clear pixel. A picture left on a broken address keeps the browser's torn-page mark whatever its styles say. */
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 /**
@@ -21,9 +27,9 @@ const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAA
  * the address is still being fetched.
  */
 export function Img({ src, alt = '', title, onLoad, onError, ...props }) {
-    const { state, settle } = useLoad(src);
+    const { state, late, settle } = useLoad(src);
     const failed = state === 'failed';
-    return (_jsx("img", { "data-slot": "image", "data-state": state, src: failed ? BLANK : src || undefined, alt: alt, title: failed ? `${alt || '图片'}${LOST}` : title, onLoad: (e) => {
+    return (_jsx("img", { "data-slot": "image", "data-state": state, "data-late": late || undefined, src: failed ? BLANK : src || undefined, alt: alt, title: failed ? `${alt || '图片'}${LOST}` : title, onLoad: (e) => {
             // the clear pixel arriving says nothing about the picture
             if (failed)
                 return;
@@ -41,7 +47,7 @@ export function Img({ src, alt = '', title, onLoad, onError, ...props }) {
 export function Video({ src, poster, preload, title, onLoadedData, onError, ...props }) {
     const idle = preload === 'none' && Boolean(src);
     const cover = idle ? poster : undefined;
-    const { state, settle } = useLoad(cover ?? src);
+    const { state, late, settle } = useLoad(cover ?? src);
     const last = useRef(settle);
     last.current = settle;
     useEffect(() => {
@@ -53,7 +59,7 @@ export function Video({ src, poster, preload, title, onLoadedData, onError, ...p
         picture.src = cover;
     }, [cover]);
     const shown = idle && !cover ? 'done' : state;
-    return (_jsx("video", { "data-slot": "image", "data-state": shown, src: src || undefined, poster: poster, preload: preload, title: shown === 'failed' ? `视频${LOST}` : title, onLoadedData: (e) => {
+    return (_jsx("video", { "data-slot": "image", "data-state": shown, "data-late": late || undefined, src: src || undefined, poster: poster, preload: preload, title: shown === 'failed' ? `视频${LOST}` : title, onLoadedData: (e) => {
             if (!cover)
                 settle(true);
             onLoadedData?.(e);
