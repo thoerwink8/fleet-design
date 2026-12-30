@@ -1,6 +1,7 @@
 import { Button as Base } from '@base-ui/react/button';
 import { cva, type VariantProps } from 'class-variance-authority';
-import type { ComponentProps, Ref } from 'react';
+import { LoaderCircle } from 'lucide-react';
+import type { ComponentProps, ReactElement, Ref } from 'react';
 import { cn } from './cn.js';
 
 /** `default` once per page, `outline` for ordinary actions, `text` inside a line, `ghost` around an icon. */
@@ -14,6 +15,7 @@ export const buttonVariants = cva(
         secondary: 'bg-primary-soft text-primary hover:bg-primary-soft-2',
         ghost: 'text-muted-foreground hover:bg-muted hover:text-foreground',
         destructive: 'bg-destructive text-white hover:bg-destructive/90',
+        danger: 'border-destructive/30 bg-card text-destructive hover:bg-bad-soft',
         text: 'text-primary hover:underline underline-offset-4',
       },
       size: {
@@ -21,6 +23,8 @@ export const buttonVariants = cva(
         sm: 'h-8 rounded-lg px-3 text-caption',
         lg: 'h-10 rounded-lg px-4 text-sm',
         icon: 'size-8 rounded-lg',
+        'icon-lg': 'size-9 rounded-lg',
+        'icon-xs': 'size-6 rounded-md',
         inline: 'h-auto rounded-sm p-0 text-caption',
       },
     },
@@ -37,9 +41,24 @@ export function Button({
   className,
   variant,
   size,
+  loading,
+  disabled,
+  children,
   ...props
-}: Omit<ComponentProps<'button'>, 'ref'> & ButtonLook & { ref?: Ref<HTMLButtonElement> }) {
-  return <Base data-slot="button" data-variant={variant ?? 'default'} className={cn(look({ variant, size }), className)} {...props} />;
+}: Omit<ComponentProps<'button'>, 'ref'> & ButtonLook & { loading?: boolean; ref?: Ref<HTMLButtonElement>; render?: ReactElement }) {
+  return (
+    <Base
+      data-slot="button"
+      data-variant={variant ?? 'default'}
+      className={cn(look({ variant, size }), className)}
+      disabled={(disabled || loading) ?? false}
+      {...(loading ? { 'aria-busy': true } : {})}
+      {...props}
+    >
+      {loading ? <LoaderCircle className="animate-spin" aria-hidden="true" /> : null}
+      {children}
+    </Base>
+  );
 }
 
 /** Something that goes to another page is a link that looks like a button. */

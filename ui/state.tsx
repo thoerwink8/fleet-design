@@ -4,7 +4,22 @@ import { Button } from './button.js';
 import { cn } from './cn.js';
 
 /** Nothing here yet: say why it is empty and what to press next. */
-export function Empty({ title, children, icon, className }: { title: string; children?: ReactNode; icon?: ReactNode; className?: string }) {
+export function Empty({
+  title,
+  desc,
+  action,
+  children,
+  icon,
+  className,
+}: {
+  title: ReactNode;
+  desc?: ReactNode;
+  /** What to press next. */
+  action?: ReactNode;
+  children?: ReactNode;
+  icon?: ReactNode;
+  className?: string;
+}) {
   return (
     <div
       data-slot="empty"
@@ -14,8 +29,10 @@ export function Empty({ title, children, icon, className }: { title: string; chi
       )}
     >
       {icon ?? <Inbox size={28} strokeWidth={1.6} />}
-      <strong className="text-foreground">{title}</strong>
+      <h3 className="m-0 text-sm leading-[1.7] text-foreground">{title}</h3>
+      {desc ? <p>{desc}</p> : null}
       {children}
+      {action ? <div className="mt-2">{action}</div> : null}
     </div>
   );
 }

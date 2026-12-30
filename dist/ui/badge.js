@@ -1,4 +1,4 @@
-import { jsx as _jsx } from "react/jsx-runtime";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { cva } from 'class-variance-authority';
 import { cn } from './cn.js';
 /** A short state tag. Colour says good or bad, never which kind. */
@@ -10,10 +10,17 @@ export const badgeVariants = cva('inline-flex h-5.5 w-fit shrink-0 items-center 
             ok: 'bg-ok-soft text-ok',
             warn: 'bg-warn-soft text-warn',
             bad: 'bg-bad-soft text-destructive',
+            up: 'bg-up-soft text-up',
+            down: 'bg-down-soft text-down',
+            gold: 'border border-gold-line bg-gold-soft text-gold',
+            outline: 'border border-input bg-transparent text-foreground-2',
+            solid: 'bg-primary text-primary-foreground',
         },
+        size: { default: '', sm: 'h-5 px-1.5' },
     },
-    defaultVariants: { variant: 'default' },
+    defaultVariants: { variant: 'default', size: 'default' },
 });
-export function Badge({ className, variant, ...props }) {
-    return _jsx("span", { "data-slot": "badge", className: cn(badgeVariants({ variant }), className), ...props });
+/** `dot` puts a round mark in front; pass a colour to set it apart from the words. */
+export function Badge({ className, variant, size, dot, children, ...props }) {
+    return (_jsxs("span", { "data-slot": "badge", className: cn(badgeVariants({ variant, size }), className), ...props, children: [dot ? (_jsx("span", { "aria-hidden": "true", className: "size-1.5 shrink-0 rounded-full bg-current", ...(typeof dot === 'string' ? { style: { background: dot } } : {}) })) : null, children] }));
 }
