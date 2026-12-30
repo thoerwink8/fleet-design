@@ -121,6 +121,7 @@ export function SearchList({
         <div className={cn('flex shrink-0 items-center gap-2 border-b border-border px-3', !search && 'sr-only')}>
           <Search aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
           <Base.Input
+            data-slot="search-input"
             aria-label={label}
             placeholder={placeholder}
             autoFocus={autoFocus}
@@ -150,6 +151,7 @@ export function SearchList({
               ) : null}
               {g.rows.map(({ o, hl }) => (
                 <Base.Item
+                  data-slot="search-item"
                   key={o.value}
                   value={o.value}
                   disabled={o.disabled ?? false}

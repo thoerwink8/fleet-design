@@ -37,6 +37,7 @@ export function Segmented<V extends string>({
     >
       {options.map((o) => (
         <Radio.Root
+          data-slot="segmented-item"
           key={o.value}
           value={o.value}
           disabled={o.disabled ?? false}
