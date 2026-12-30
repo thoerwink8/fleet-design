@@ -9,7 +9,7 @@ Version 0.3 ships tokens, component CSS, an optional page reset, two Tailwind v4
 The components every project uses. Tailwind v4 classes on Base UI, tokens in one CSS file, installed as a dependency at a tag so there is no local copy to drift. A project never hand-writes a control or keeps its own copy of one: what is missing is added here, released, and picked up by raising the version.
 
 ```sh
-pnpm add github:thoerwink8/fleet-design#v0.7.0 @base-ui/react lucide-react
+pnpm add github:thoerwink8/fleet-design#v0.7.1 @base-ui/react lucide-react
 ```
 
 ```css
@@ -39,7 +39,7 @@ A project that already has pages runs `pnpm exec fleet-ui-check --init` once to 
 | `card`                        | `Card` and its parts, `Stat`, `StatGroup`                                                                                              |
 | `table`                       | `Table` and its parts (`TH`, `TD`, `TR` are short names)                                                                               |
 | `badge`                       | a state tag                                                                                                                            |
-| `image`                       | `Img`, `Video`: hold their place while loading, say so when unreadable                                                                 |
+| `image`                       | `Img`, `Video`: a band of light crosses the space while loading and the picture comes into focus; says so when unreadable              |
 | `dialog`                      | `Dialog`, `Sheet` (side panel, a drawer on a phone), `Drawer`                                                                          |
 | `popover`, `tooltip`          | a floating panel; `Tip` on one element                                                                                                 |
 | `ask`                         | `await ask('Delete?')`; mount `<AskHost/>` once                                                                                        |

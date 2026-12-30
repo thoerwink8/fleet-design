@@ -9,7 +9,7 @@ export declare function Empty({ title, desc, action, children, icon, className, 
     icon?: ReactNode;
     className?: string;
 }): import("react").JSX.Element;
-/** One grey block standing where content will be. */
+/** One block standing where content will be; its look is in theme.css, shared with pictures on the way. */
 export declare function Skeleton({ className }: {
     className?: string;
 }): import("react").JSX.Element;
