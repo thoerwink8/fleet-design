@@ -20,7 +20,11 @@ export const badgeVariants = cva('inline-flex h-5.5 w-fit shrink-0 items-center 
     },
     defaultVariants: { variant: 'default', size: 'default' },
 });
-/** `dot` puts a round mark in front; pass a colour to set it apart from the words. */
+/**
+ * `dot` puts a round mark in front; pass a colour to set it apart from the words. With `onClick` it is a button,
+ * for a tag that opens something.
+ */
 export function Badge({ className, variant, size, dot, children, ...props }) {
-    return (_jsxs("span", { "data-slot": "badge", className: cn(badgeVariants({ variant, size }), className), ...props, children: [dot ? (_jsx("span", { "aria-hidden": "true", className: "size-1.5 shrink-0 rounded-full bg-current", ...(typeof dot === 'string' ? { style: { background: dot } } : {}) })) : null, children] }));
+    const Root = (props.onClick ? 'button' : 'span');
+    return (_jsxs(Root, { "data-slot": "badge", className: cn(badgeVariants({ variant, size }), props.onClick && 'cursor-pointer outline-none hover:brightness-95 focus-visible:ring-3 focus-visible:ring-ring/30', className), ...(props.onClick ? { type: 'button' } : {}), ...props, children: [dot ? (_jsx("span", { "aria-hidden": "true", className: "size-1.5 shrink-0 rounded-full bg-current", ...(typeof dot === 'string' ? { style: { background: dot } } : {}) })) : null, children] }));
 }
