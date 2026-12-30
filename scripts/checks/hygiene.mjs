@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { root } from '../lib/tokens.mjs';
+import { root } from '../lib/ui-build.mjs';
 
-const SKIP_DIRS = new Set(['.git', 'node_modules', 'test-results', 'site', '_tmp']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', '_tmp']);
 const IMAGE = /\.(png|jpe?g|gif|webp|bmp|avif|ico|psd|fig|sketch)$/i;
 const self = path.join('scripts', 'checks', 'hygiene.mjs');
 
