@@ -1,4 +1,3 @@
-import { Switch as Base } from '@base-ui/react/switch';
 import { type ComponentProps, useEffect, useRef } from 'react';
 import { cn } from './cn.js';
 
@@ -29,20 +28,39 @@ export function Checkbox({
   );
 }
 
-/** On or off, taking effect at once. Without words beside it, give it an `aria-label`. */
-export function Switch({ className, ...props }: Omit<ComponentProps<typeof Base.Root>, 'className'> & { className?: string }) {
+/**
+ * On or off, taking effect at once. A plain button, so a `label` around it just works. Without words beside it,
+ * give it an `aria-label`.
+ */
+export function Switch({
+  checked,
+  onCheckedChange,
+  className,
+  onClick,
+  ...props
+}: Omit<ComponentProps<'button'>, 'type' | 'role' | 'onChange'> & { checked: boolean; onCheckedChange?: (checked: boolean) => void }) {
   return (
-    <Base.Root
-      nativeButton
-      render={<button type="button" />}
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
       data-slot="switch"
+      data-state={checked ? 'checked' : 'unchecked'}
+      onClick={(e) => {
+        onClick?.(e);
+        if (!e.defaultPrevented) onCheckedChange?.(!checked);
+      }}
       className={cn(
-        'relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-0 p-0.5 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/30 data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-45 data-unchecked:bg-input',
+        'relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-0 bg-input p-0.5 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-45 data-checked:bg-primary',
         className,
       )}
       {...props}
     >
-      <Base.Thumb className="block size-4 rounded-full bg-card shadow-xs transition-transform data-checked:translate-x-4" />
-    </Base.Root>
+      <span
+        aria-hidden="true"
+        data-state={checked ? 'checked' : 'unchecked'}
+        className="block size-4 rounded-full bg-card shadow-xs transition-transform data-checked:translate-x-4"
+      />
+    </button>
   );
 }
