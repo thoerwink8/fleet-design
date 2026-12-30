@@ -26,7 +26,8 @@ Rules for anyone changing this repository. Each rule says what we do and why. `p
 - A consuming project installs this package at a tag and keeps no copy. A missing variant or control is added here, not styled in the project.
 - `ui/check.mjs` (`fleet-ui-check`) is the only interface check: a project runs it inside its build through `ui/vite.mjs`. A new way of leaving the kit gets a rule there, with a case in `scripts/checks/ui-check.mjs`.
 - Anything read from somewhere has a `Wait` shape; a new kind of page adds a shape in `ui/state.tsx`. A skeleton may pulse, and stops under reduced motion.
-- After a change run `pnpm build` and commit `dist/`, and raise the version: consumers install by tag.
+- After a change run `pnpm build`, commit `dist/`, and add a line under `Unreleased` in `CHANGELOG.md`. Do not raise the version with it.
+- A release is a batch, cut when a consuming project needs it. First try the change in that project from this checkout (`pnpm add link:<path to this repo>`, undone before committing there), so that a fix does not become another version. Then one PR raises `version` and renames `Unreleased` to it, and the merge commit is tagged `v<version>`. Docs, tests and checks alone are never a release.
 
 ## Tokens are the single source of truth / 变量是唯一真相
 
