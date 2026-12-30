@@ -33,6 +33,8 @@ export function Checkbox({
 export function Switch({ className, ...props }: Omit<ComponentProps<typeof Base.Root>, 'className'> & { className?: string }) {
   return (
     <Base.Root
+      nativeButton
+      render={<button type="button" />}
       data-slot="switch"
       className={cn(
         'relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-0 p-0.5 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/30 data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-45 data-unchecked:bg-input',

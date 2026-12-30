@@ -13,5 +13,5 @@ export function Checkbox({ checked, onCheckedChange, className, ...props }) {
 }
 /** On or off, taking effect at once. Without words beside it, give it an `aria-label`. */
 export function Switch({ className, ...props }) {
-    return (_jsx(Base.Root, { "data-slot": "switch", className: cn('relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-0 p-0.5 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/30 data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-45 data-unchecked:bg-input', className), ...props, children: _jsx(Base.Thumb, { className: "block size-4 rounded-full bg-card shadow-xs transition-transform data-checked:translate-x-4" }) }));
+    return (_jsx(Base.Root, { nativeButton: true, render: _jsx("button", { type: "button" }), "data-slot": "switch", className: cn('relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-0 p-0.5 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/30 data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-45 data-unchecked:bg-input', className), ...props, children: _jsx(Base.Thumb, { className: "block size-4 rounded-full bg-card shadow-xs transition-transform data-checked:translate-x-4" }) }));
 }
